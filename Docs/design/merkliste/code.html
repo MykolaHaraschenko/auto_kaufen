@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merkliste — AutoFinder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-seed': '#1E4FD8',
+        'light-primary': '#1E4FD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#001551',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#03164D',
+        'light-tertiary': '#7F2700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#380D00',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF8',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'light-price-drop': '#1B8A4B',
+        'light-on-price-drop': '#0A0A0A',
+        'light-price-drop-container': '#E8F5EE',
+        'light-on-price-drop-container': '#0E4F2A',
+        'light-price-up': '#C62828',
+        'light-on-price-up': '#FFFFFF',
+        'light-price-up-container': '#FFDAD6',
+        'light-on-price-up-container': '#410003',
+        'light-best-value': '#E8F5EE',
+        'light-on-best-value': '#0E4F2A',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002681',
+        'dark-primary-container': '#1E4FD8',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2D62',
+        'dark-secondary-container': '#35437A',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#822800',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#EF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#1E4FD8',
+        'dark-price-drop': '#4CC38A',
+        'dark-on-price-drop': '#00391A',
+        'dark-price-drop-container': '#1F3A2C',
+        'dark-on-price-drop-container': '#91F8AD',
+        'dark-price-up': '#EF6B6B',
+        'dark-on-price-up': '#410003',
+        'dark-price-up-container': '#93000E',
+        'dark-on-price-up-container': '#FFDAD6',
+        'dark-best-value': '#1F3A2C',
+        'dark-on-best-value': '#91F8AD',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'screen-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-rounded { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col md:flex-row bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Desktop/Tablet NavigationRail (>= 768px) -->
+    <aside class="hidden md:flex flex-col items-center w-20 py-lg gap-lg bg-light-surface-container border-r border-light-outline-variant shrink-0 sticky top-0 min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <a href="../suche/Suche.html" class="flex flex-col items-center gap-xs">
+        <span class="inline-flex items-center justify-center w-14 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">search</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Suche</span>
+      </a>
+      <a href="../vergleich/Vergleich.html" class="flex flex-col items-center gap-xs">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">compare_arrows</span>
+          <span data-design-text-token="label-sm" class="absolute -top-1 right-1 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Vergleich</span>
+      </a>
+      <div class="flex flex-col items-center gap-xs">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+          <span class="absolute top-1 right-3 w-2 h-2 rounded-full bg-light-primary" aria-label="Ungelesene Preisänderungen"></span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Merkliste</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col pb-24 md:pb-lg">
+      <!-- Top Bar -->
+      <header class="px-screen-margin pt-lg pb-md flex items-center justify-between">
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Merkliste</h1>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">3 Preisalarme</span>
+      </header>
+
+      <!-- Watchlist Compact Cards -->
+      <section class="px-screen-margin flex flex-col gap-sm max-w-2xl">
+
+        <!-- Item 1: Unread price drop -->
+        <!-- COMPONENT: card-interactive -->
+        <article id="watch-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center gap-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary shrink-0" aria-label="Ungelesene Preisänderung"></span>
+          <a href="../fahrzeugdetails/Fahrzeugdetails.html" class="w-24 aspect-[4/3] rounded-md overflow-hidden bg-light-surface-container shrink-0">
+            <img src="images/image_1.png" alt="VW Golf 1.5 TSI" class="w-full h-full object-cover">
+          </a>
+          <div class="min-w-0 flex-1 flex flex-col gap-xs">
+            <a href="../fahrzeugdetails/Fahrzeugdetails.html" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">VW Golf 1.5 TSI</a>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">18.990 €</span>
+            <span data-design-text-token="label-md" class="inline-flex w-fit items-center px-sm py-xs rounded-sm bg-light-price-drop-container text-light-on-price-drop-container font-label text-label-md tabular-nums">↓ 800 € seit Abo</span>
+          </div>
+          <button type="button" aria-label="Abo beenden" onclick="removeWatch(&#39;watch-1&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+            <span class="material-symbols-rounded text-[20px]" aria-hidden="true">notifications_off</span>
+          </button>
+        </article>
+
+        <!-- Item 2: Unchanged price -->
+        <!-- COMPONENT: card-interactive -->
+        <article id="watch-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center gap-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md">
+          <span class="w-2.5 h-2.5 rounded-full bg-transparent shrink-0" aria-hidden="true"></span>
+          <a href="../fahrzeugdetails/Fahrzeugdetails.html" class="w-24 aspect-[4/3] rounded-md overflow-hidden bg-light-surface-container shrink-0">
+            <img src="images/image_2.png" alt="Mazda3 2.0 Skyactiv-G" class="w-full h-full object-cover">
+          </a>
+          <div class="min-w-0 flex-1 flex flex-col gap-xs">
+            <a href="../fahrzeugdetails/Fahrzeugdetails.html" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Mazda3 2.0 Skyactiv-G</a>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface tabular-nums">19.750 €</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Preis unverändert</span>
+          </div>
+          <button type="button" aria-label="Abo beenden" onclick="removeWatch(&#39;watch-2&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+            <span class="material-symbols-rounded text-[20px]" aria-hidden="true">notifications_off</span>
+          </button>
+        </article>
+
+        <!-- Item 3: Sold vehicle at bottom, muted with Verkauft badge -->
+        <!-- COMPONENT: card-interactive -->
+        <article id="watch-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-center gap-md rounded-lg bg-light-surface-container-low border border-light-outline-variant p-md">
+          <span class="w-2.5 h-2.5 rounded-full bg-transparent shrink-0" aria-hidden="true"></span>
+          <div class="w-24 aspect-[4/3] rounded-md overflow-hidden bg-light-surface-container shrink-0">
+            <img src="images/image_3.png" alt="Audi A3 Sportback 35 TFSI" class="w-full h-full object-cover opacity-60">
+          </div>
+          <div class="min-w-0 flex-1 flex flex-col gap-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Audi A3 Sportback 35 TFSI</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant line-through tabular-nums">22.300 €</span>
+            <span data-design-text-token="label-md" class="inline-flex w-fit items-center px-sm py-xs rounded-sm bg-light-price-up text-light-on-price-up font-label text-label-md">Verkauft</span>
+          </div>
+          <button type="button" aria-label="Abo beenden" onclick="removeWatch(&#39;watch-3&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-surface-variant hover:bg-light-surface-container shrink-0">
+            <span class="material-symbols-rounded text-[20px]" aria-hidden="true">delete_outline</span>
+          </button>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Mobile Bottom NavigationBar (< 768px) -->
+    <nav aria-label="Hauptnavigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container border-t border-light-outline-variant px-md py-sm grid grid-cols-3 items-center">
+      <a href="../suche/Suche.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
+        <span class="inline-flex items-center justify-center w-16 h-8 rounded-full">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">search</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Suche</span>
+      </a>
+      <a href="../vergleich/Vergleich.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
+        <span class="relative inline-flex items-center justify-center w-16 h-8 rounded-full">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">compare_arrows</span>
+          <span data-design-text-token="label-sm" class="absolute -top-0.5 right-2 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Vergleich</span>
+      </a>
+      <a href="../merkliste/Merkliste.html" class="flex flex-col items-center gap-xs text-light-on-surface">
+        <span class="relative inline-flex items-center justify-center w-16 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
+          <span class="absolute top-1 right-4 w-2 h-2 rounded-full bg-light-primary" aria-label="Ungelesene Preisänderungen"></span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Merkliste</span>
+      </a>
+    </nav>
+
+    <!-- Undo SnackBar -->
+    <div id="undo-toast" hidden role="status" class="fixed bottom-24 md:bottom-6 inset-x-4 max-w-md mx-auto z-50 rounded-md bg-light-inverse-surface text-light-inverse-on-surface px-md py-sm flex items-center justify-between gap-md">
+      <span data-design-text-token="body-md" class="font-body text-body-md">Preisalarm beendet</span>
+      <button type="button" onclick="undoRemove()" data-design-text-token="label-lg" class="font-label text-label-lg text-light-inverse-primary shrink-0">Rückgängig</button>
+    </div>
+
+  </div>
+
+  <script>
+    var lastRemovedId = null;
+    var undoTimer;
+    function removeWatch(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.hidden = true;
+        lastRemovedId = id;
+        var toast = document.getElementById('undo-toast');
+        toast.hidden = false;
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(function() { toast.hidden = true; }, 4000);
+      }
+    }
+    function undoRemove() {
+      if (lastRemovedId) {
+        var el = document.getElementById(lastRemovedId);
+        if (el) el.hidden = false;
+        lastRemovedId = null;
+      }
+      document.getElementById('undo-toast').hidden = true;
+    }
+  </script>
+
+
+</body></html>

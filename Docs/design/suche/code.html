@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suche — AutoFinder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-seed': '#1E4FD8',
+        'light-primary': '#1E4FD8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE1FF',
+        'light-on-primary-container': '#001551',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#03164D',
+        'light-tertiary': '#7F2700',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#380D00',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E4',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF8',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'light-price-drop': '#1B8A4B',
+        'light-on-price-drop': '#0A0A0A',
+        'light-price-drop-container': '#E8F5EE',
+        'light-on-price-drop-container': '#0E4F2A',
+        'light-price-up': '#C62828',
+        'light-on-price-up': '#FFFFFF',
+        'light-price-up-container': '#FFDAD6',
+        'light-on-price-up-container': '#410003',
+        'light-best-value': '#E8F5EE',
+        'light-on-best-value': '#0E4F2A',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002681',
+        'dark-primary-container': '#1E4FD8',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2D62',
+        'dark-secondary-container': '#35437A',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#822800',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#EF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#1E4FD8',
+        'dark-price-drop': '#4CC38A',
+        'dark-on-price-drop': '#00391A',
+        'dark-price-drop-container': '#1F3A2C',
+        'dark-on-price-drop-container': '#91F8AD',
+        'dark-price-up': '#EF6B6B',
+        'dark-on-price-up': '#410003',
+        'dark-price-up-container': '#93000E',
+        'dark-on-price-up-container': '#FFDAD6',
+        'dark-best-value': '#1F3A2C',
+        'dark-on-best-value': '#91F8AD',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'screen-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-rounded { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col md:flex-row bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Desktop/Tablet NavigationRail (>= 768px) -->
+    <aside class="hidden md:flex flex-col items-center w-20 py-lg gap-lg bg-light-surface-container border-r border-light-outline-variant shrink-0 sticky top-0 min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex flex-col items-center gap-xs">
+        <span class="inline-flex items-center justify-center w-14 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">search</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Suche</span>
+      </div>
+      <div class="flex flex-col items-center gap-xs">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">compare_arrows</span>
+          <span data-design-text-token="label-sm" class="absolute -top-1 right-1 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Vergleich</span>
+      </div>
+      <div class="flex flex-col items-center gap-xs">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1 right-3 w-2 h-2 rounded-full bg-light-primary" aria-label="Ungelesene Preisänderungen"></span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Merkliste</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col pb-24 md:pb-lg">
+      <!-- Top Search & Filter Header -->
+      <header class="sticky top-0 z-20 bg-light-surface pt-md pb-sm px-screen-margin border-b border-light-outline-variant/40 flex flex-col gap-sm">
+        <!-- SearchBar -->
+        <!-- COMPONENT: searchbar-standard -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault();" class="flex items-center w-full min-h-[52px] px-md gap-sm rounded-full bg-light-surface-container-high border border-light-outline-variant/60 focus-within:border-light-primary focus-within:bg-light-surface-container-lowest transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="search-input" type="search" aria-label="Marke oder Modell suchen" placeholder="Marke oder Modell suchen" class="w-full bg-transparent border-none p-0 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+        </form>
+
+        <!-- Horizontal Filter Chips -->
+        <div class="flex items-center gap-sm overflow-x-auto no-scrollbar py-xs">
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleSheet(&#39;filter-sheet&#39;, true)" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap shrink-0">
+            <span class="material-symbols-rounded text-[18px]" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-md">Filter · 3</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="toggleQuickChip(this)" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-md">Bis 15.000 €</span>
+          </button>
+
+          <!-- COMPONENT: chip-filter-selected -->
+          <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="toggleQuickChip(this)" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-md bg-light-primary-container text-light-on-primary-container border border-light-primary/20 font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+            <span class="material-symbols-rounded text-[16px]" aria-hidden="true">check</span>
+            <span data-design-text-token="label-md">Automatik</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="toggleQuickChip(this)" class="inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
+            <span data-design-text-token="label-md">Elektro</span>
+          </button>
+        </div>
+
+        <!-- Results Count & Sort Row -->
+        <div class="flex items-center justify-between gap-sm pt-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant tabular-nums">128 Fahrzeuge</span>
+          <button type="button" onclick="toggleSheet(&#39;sort-sheet&#39;, true)" class="inline-flex items-center gap-xs min-h-[36px] px-sm py-xs rounded-md text-light-primary font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-rounded text-[18px]" aria-hidden="true">swap_vert</span>
+            <span id="sort-label" data-design-text-token="label-md">Neueste zuerst</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Vehicle Cards Grid -->
+      <section class="px-screen-margin pt-md grid grid-cols-1 md:grid-cols-2 gap-md">
+
+        <!-- Card 1: VW Golf 1.5 TSI (Price Drop) -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md flex flex-col gap-sm">
+          <div class="relative w-full aspect-[4/3] rounded-md overflow-hidden bg-light-surface-container">
+            <img src="images/image_1.png" alt="Silberner VW Golf 1.5 TSI" class="w-full h-full object-cover">
+            <div class="absolute top-sm right-sm flex items-center gap-xs">
+              <button type="button" aria-label="Preisalarm aktivieren" onclick="showToast(&#39;Preisalarm für VW Golf 1.5 TSI aktiviert&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-rounded text-[20px]" aria-hidden="true">notifications</span>
+              </button>
+              <button type="button" aria-label="Zum Vergleich hinzufügen" onclick="showToast(&#39;Zum Vergleich hinzugefügt (3/4)&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container border border-light-primary/20 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-rounded text-[20px]" aria-hidden="true">compare_arrows</span>
+              </button>
+            </div>
+          </div>
+          <header class="flex flex-col gap-xs pt-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">VW Golf 1.5 TSI</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">2019 · 85.000 km · Benzin · Automatik</p>
+          </header>
+          <div class="flex items-center justify-between gap-sm pt-xs">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">18.990 €</span>
+            <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-sm bg-light-price-drop-container text-light-on-price-drop-container font-label text-label-md tabular-nums">↓ 500 €</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Škoda Octavia 1.5 TSI -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md flex flex-col gap-sm">
+          <div class="relative w-full aspect-[4/3] rounded-md overflow-hidden bg-light-surface-container">
+            <img src="images/image_2.png" alt="Blauer Škoda Octavia Combi" class="w-full h-full object-cover">
+            <div class="absolute top-sm right-sm flex items-center gap-xs">
+              <button type="button" aria-label="Preisalarm aktivieren" onclick="showToast(&#39;Preisalarm für Škoda Octavia aktiviert&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-rounded text-[20px]" aria-hidden="true">notifications</span>
+              </button>
+              <button type="button" aria-label="Zum Vergleich hinzufügen" onclick="showToast(&#39;Zum Vergleich hinzugefügt (4/4)&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-rounded text-[20px]" aria-hidden="true">compare_arrows</span>
+              </button>
+            </div>
+          </div>
+          <header class="flex flex-col gap-xs pt-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Škoda Octavia Combi 1.5 TSI</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">2020 · 62.400 km · Benzin · Automatik</p>
+          </header>
+          <div class="flex items-center justify-between gap-sm pt-xs">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">21.450 €</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Mazda3 Skyactiv-G -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md flex flex-col gap-sm">
+          <div class="relative w-full aspect-[4/3] rounded-md overflow-hidden bg-light-surface-container">
+            <img src="images/image_3.png" alt="Weißer Mazda3 Skyactiv-G" class="w-full h-full object-cover">
+            <div class="absolute top-sm right-sm flex items-center gap-xs">
+              <button type="button" aria-label="Preisalarm aktivieren" onclick="showToast(&#39;Preisalarm für Mazda3 aktiviert&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-rounded text-[20px]" aria-hidden="true">notifications</span>
+              </button>
+              <button type="button" aria-label="Zum Vergleich hinzufügen" onclick="showToast(&#39;Maximal 4 Fahrzeuge vergleichen&#39;)" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-rounded text-[20px]" aria-hidden="true">compare_arrows</span>
+              </button>
+            </div>
+          </div>
+          <header class="flex flex-col gap-xs pt-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mazda3 2.0 Skyactiv-G</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">2020 · 54.200 km · Benzin · Automatik</p>
+          </header>
+          <div class="flex items-center justify-between gap-sm pt-xs">
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">19.750 €</span>
+            <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-sm bg-light-price-drop-container text-light-on-price-drop-container font-label text-label-md tabular-nums">↓ 750 €</span>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Mobile Bottom NavigationBar (< 768px) -->
+    <nav aria-label="Hauptnavigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container border-t border-light-outline-variant px-md py-sm grid grid-cols-3 items-center">
+      <a href="../suche/Suche.html" class="flex flex-col items-center gap-xs text-light-on-surface">
+        <span class="inline-flex items-center justify-center w-16 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">search</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Suche</span>
+      </a>
+      <a href="../vergleich/Vergleich.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
+        <span class="relative inline-flex items-center justify-center w-16 h-8 rounded-full">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">compare_arrows</span>
+          <span data-design-text-token="label-sm" class="absolute -top-0.5 right-2 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Vergleich</span>
+      </a>
+      <a href="../merkliste/Merkliste.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
+        <span class="relative inline-flex items-center justify-center w-16 h-8 rounded-full">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1 right-4 w-2 h-2 rounded-full bg-light-primary" aria-label="Ungelesene Preisänderungen"></span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Merkliste</span>
+      </a>
+    </nav>
+
+    <!-- Filter ModalBottomSheet (Hidden by default) -->
+    <div id="filter-sheet" hidden class="fixed inset-0 z-40 flex items-end justify-center bg-light-on-surface/40">
+      <div class="w-full max-w-md bg-light-surface-container-lowest rounded-t-xl border-t border-light-outline-variant flex flex-col max-h-[777px]" data-stitch-vh="max-h-[777px]===max-h-[88vh]">
+        <div class="flex items-center justify-between px-md py-md border-b border-light-outline-variant">
+          <button type="button" onclick="toggleSheet(&#39;filter-sheet&#39;, false)" class="font-label text-label-lg text-light-primary min-h-[40px] px-sm">
+            <span data-design-text-token="label-lg">Zurücksetzen</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Filter</span>
+          <button type="button" aria-label="Schließen" onclick="toggleSheet(&#39;filter-sheet&#39;, false)" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-rounded text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-md overflow-y-auto flex flex-col gap-lg">
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Preis</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">Bis 30.000 €</p>
+            <input type="range" min="0" max="100000" step="500" value="30000" class="w-full accent-light-primary" aria-label="Maximalpreis">
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Kraftstoff</span>
+            <div class="flex flex-wrap gap-sm">
+              <span data-design-text-token="label-md" class="px-md py-xs rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md">Benzin</span>
+              <span data-design-text-token="label-md" class="px-md py-xs rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-md">Diesel</span>
+              <span data-design-text-token="label-md" class="px-md py-xs rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-md">Elektro</span>
+              <span data-design-text-token="label-md" class="px-md py-xs rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-md">Hybrid</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Getriebe</span>
+            <div class="grid grid-cols-3 rounded-md border border-light-outline-variant overflow-hidden">
+              <button type="button" class="py-sm font-label text-label-md text-light-on-surface bg-light-surface-container-lowest border-r border-light-outline-variant">
+                <span data-design-text-token="label-md">Alle</span>
+              </button>
+              <button type="button" class="py-sm font-label text-label-md text-light-on-surface bg-light-surface-container-lowest border-r border-light-outline-variant">
+                <span data-design-text-token="label-md">Manuell</span>
+              </button>
+              <button type="button" class="py-sm font-label text-label-md bg-light-primary-container text-light-on-primary-container">
+                <span data-design-text-token="label-md">Automatik</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="p-md border-t border-light-outline-variant bg-light-surface-container-lowest">
+          <button type="button" onclick="toggleSheet(&#39;filter-sheet&#39;, false)" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">128 Fahrzeuge anzeigen</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sort ModalBottomSheet (Hidden by default) -->
+    <div id="sort-sheet" hidden class="fixed inset-0 z-40 flex items-end justify-center bg-light-on-surface/40">
+      <div class="w-full max-w-md bg-light-surface-container-lowest rounded-t-xl border-t border-light-outline-variant p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between pb-sm border-b border-light-outline-variant">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sortieren</span>
+          <button type="button" aria-label="Schließen" onclick="toggleSheet(&#39;sort-sheet&#39;, false)" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant">
+            <span class="material-symbols-rounded text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <button type="button" onclick="selectSort(&#39;Neueste zuerst&#39;)" class="flex items-center justify-between py-sm px-sm rounded-md bg-light-surface-container-low text-light-primary">
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Neueste zuerst</span>
+          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">check</span>
+        </button>
+        <button type="button" onclick="selectSort(&#39;Preis aufsteigend&#39;)" class="flex items-center justify-between py-sm px-sm rounded-md text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Preis aufsteigend</span>
+        </button>
+        <button type="button" onclick="selectSort(&#39;Preis absteigend&#39;)" class="flex items-center justify-between py-sm px-sm rounded-md text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Preis absteigend</span>
+        </button>
+        <button type="button" onclick="selectSort(&#39;Kilometerstand aufsteigend&#39;)" class="flex items-center justify-between py-sm px-sm rounded-md text-light-on-surface hover:bg-light-surface-container-low">
+          <span data-design-text-token="body-lg" class="font-body text-body-lg">Kilometerstand aufsteigend</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SnackBar Toast -->
+    <div id="toast" hidden role="status" class="fixed bottom-24 md:bottom-6 inset-x-4 max-w-md mx-auto z-50 rounded-md bg-light-inverse-surface text-light-inverse-on-surface px-md py-sm flex items-center justify-between gap-md">
+      <span id="toast-text" data-design-text-token="body-md" class="font-body text-body-md">Zum Vergleich hinzugefügt (3/4)</span>
+      <a href="../vergleich/Vergleich.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-inverse-primary shrink-0">Ansehen</a>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleSheet(id, open) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = !open;
+    }
+    function selectSort(label) {
+      document.getElementById('sort-label').textContent = label;
+      toggleSheet('sort-sheet', false);
+    }
+    function toggleQuickChip(btn) {
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      if (!pressed) {
+        btn.className = 'inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-md bg-light-primary-container text-light-on-primary-container border border-light-primary/20 font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0';
+      } else {
+        btn.className = 'inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0';
+      }
+    }
+    var toastTimer;
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.hidden = true; }, 3000);
+    }
+  </script>
+
+
+</body></html>

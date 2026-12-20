@@ -1,0 +1,272 @@
+{
+  "@@locale": "de",
+  "appTitle": "AutoFinder",
+  "navSearch": "Suche",
+  "navCompare": "Vergleich",
+  "navWatchlist": "Merkliste",
+  "searchHint": "Marke oder Modell suchen",
+  "resultsCount": "{count, plural, =1{1 Fahrzeug} other{{count} Fahrzeuge}}",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "retry": "Erneut versuchen",
+  "noResults": "Keine Fahrzeuge gefunden",
+  "offline": "Keine Internetverbindung",
+  "loadMoreFailed": "Laden fehlgeschlagen",
+  "connectionFailed": "Verbindung fehlgeschlagen",
+  "filters": "Filter",
+  "filtersActive": "Filter · {count}",
+  "@filtersActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showResults": "{count, plural, =1{1 Fahrzeug anzeigen} other{{count} Fahrzeuge anzeigen}}",
+  "@showResults": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "showResultsUnknown": "Ergebnisse anzeigen",
+  "reset": "Zurücksetzen",
+  "resetFilters": "Filter zurücksetzen",
+  "quickPriceMax": "Bis {price}",
+  "@quickPriceMax": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "price": "Preis",
+  "firstRegistration": "Erstzulassung",
+  "mileage": "Kilometerstand",
+  "fuel": "Kraftstoff",
+  "transmission": "Getriebe",
+  "fuelPetrol": "Benzin",
+  "fuelDiesel": "Diesel",
+  "fuelElectric": "Elektro",
+  "fuelHybrid": "Hybrid",
+  "transmissionAll": "Alle",
+  "transmissionManual": "Manuell",
+  "transmissionAutomatic": "Automatik",
+  "sortNewest": "Neueste zuerst",
+  "sortPriceAsc": "Preis aufsteigend",
+  "sortPriceDesc": "Preis absteigend",
+  "sortMileageAsc": "Kilometerstand aufsteigend",
+  "share": "Teilen",
+  "linkCopied": "Link kopiert",
+  "shareText": "{title} für {price} auf AutoFinder: {link}",
+  "@shareText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryIndicator": "{current} / {total}",
+  "@galleryIndicator": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "priceDropSince": "↓ {amount} seit {date}",
+  "@priceDropSince": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "priceRiseSince": "↑ {amount} seit {date}",
+  "@priceRiseSince": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "priceDropShort": "↓ {amount}",
+  "@priceDropShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "priceRiseShort": "↑ {amount}",
+  "@priceRiseShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "priceUnchanged": "Preis unverändert",
+  "power": "Leistung",
+  "color": "Farbe",
+  "consumption": "Verbrauch",
+  "make": "Marke",
+  "model": "Modell",
+  "variant": "Variante",
+  "listedAt": "Inseriert am",
+  "priceHistory": "Preisverlauf",
+  "lastDays": "Letzte {days} Tage",
+  "@lastDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "today": "Heute",
+  "chartTooltip": "{date} · {price}",
+  "@chartTooltip": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "description": "Beschreibung",
+  "noDescription": "Keine Beschreibung vorhanden",
+  "detailsAndSpecs": "Ausstattung & Details",
+  "distanceAway": "ca. {km} km entfernt",
+  "@distanceAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "valueMissing": "–",
+  "compareAction": "Vergleichen",
+  "inCompare": "Im Vergleich ✓",
+  "priceAlertActivate": "Preisalarm aktivieren",
+  "priceAlertActive": "Preisalarm aktiv",
+  "priceAlertDeactivate": "Preisalarm beenden",
+  "sold": "Verkauft",
+  "carNotFound": "Fahrzeug nicht gefunden",
+  "toSearch": "Zur Suche",
+  "compareAdded": "Zum Vergleich hinzugefügt ({count}/{max})",
+  "@compareAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareAlreadyAdded": "Bereits im Vergleich",
+  "compareLimitReached": "Maximal {max} Fahrzeuge vergleichen",
+  "@compareLimitReached": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "compareRemoved": "Aus dem Vergleich entfernt",
+  "view": "Ansehen",
+  "compareAdd": "Zum Vergleich hinzufügen",
+  "compareRemove": "Aus dem Vergleich entfernen",
+  "compareSubtitle": "{count} von {max} Fahrzeugen",
+  "@compareSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "onlyDifferences": "Nur Unterschiede",
+  "bestValue": "✓ Bestwert",
+  "compareEmpty": "Füge mindestens 2 Fahrzeuge hinzu",
+  "compareSpecs": "Ausstattung & Daten",
+  "priceAlertTitle": "Preisalarm",
+  "priceAlertExplanation": "Wir benachrichtigen dich, sobald der Preis sinkt oder das Fahrzeug verkauft ist.",
+  "cancel": "Abbrechen",
+  "continueLabel": "Weiter",
+  "notificationsDisabled": "Benachrichtigungen sind deaktiviert",
+  "openSettings": "Einstellungen öffnen",
+  "watchlistCount": "{count, plural, =1{1 Preisalarm} other{{count} Preisalarme}}",
+  "@watchlistCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dropSinceSubscribe": "↓ {amount} seit Abo",
+  "@dropSinceSubscribe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "riseSinceSubscribe": "↑ {amount} seit Abo",
+  "@riseSinceSubscribe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unsubscribe": "Abo beenden",
+  "priceAlertEnded": "Preisalarm beendet",
+  "priceAlertActivated": "Preisalarm aktiviert",
+  "undo": "Rückgängig",
+  "watchlistEmpty": "Noch keine Preisalarme",
+  "discoverCars": "Fahrzeuge entdecken",
+  "priceChanged": "Preis geändert",
+  "actionFailed": "Das hat nicht geklappt. Bitte versuch es erneut.",
+  "anyValue": "Alle",
+  "searchMakes": "Marke suchen",
+  "searchModels": "Modell suchen",
+  "selectMakeFirst": "Wähle zuerst eine Marke",
+  "apply": "Übernehmen",
+  "noOptions": "Keine Treffer",
+  "selectedCount": "{count} ausgewählt",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
