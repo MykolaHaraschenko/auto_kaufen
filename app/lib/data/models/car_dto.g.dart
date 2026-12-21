@@ -27,6 +27,13 @@ _CarDto _$CarDtoFromJson(Map<String, dynamic> json) => _CarDto(
           .toList() ??
       const <String>[],
   isSold: json['is_sold'] as bool? ?? false,
+  sellerType: json['seller_type'] as String? ?? 'dealer',
+  sellerPhone: json['seller_phone'] as String? ?? '',
+  equipment:
+      (json['equipment'] as List<dynamic>?)
+          ?.map((e) => EquipmentDto.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <EquipmentDto>[],
   previousPriceEur: (json['previous_price_eur'] as num?)?.toInt(),
   consumptionL100km: (json['consumption_l100km'] as num?)?.toDouble(),
   distanceKm: (json['distance_km'] as num?)?.toInt(),
@@ -49,6 +56,9 @@ Map<String, dynamic> _$CarDtoToJson(_CarDto instance) => <String, dynamic>{
   'description': instance.description,
   'image_urls': instance.imageUrls,
   'is_sold': instance.isSold,
+  'seller_type': instance.sellerType,
+  'seller_phone': instance.sellerPhone,
+  'equipment': instance.equipment.map((e) => e.toJson()).toList(),
   'previous_price_eur': instance.previousPriceEur,
   'consumption_l100km': instance.consumptionL100km,
   'distance_km': instance.distanceKm,

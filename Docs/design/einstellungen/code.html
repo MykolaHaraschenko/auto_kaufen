@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Einstellungen — AutoFinder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-seed': '#D90A1E',
+        'light-primary': '#D90A1E',
+        'light-primary-hover': '#A80616',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FDE8EA',
+        'light-on-primary-container': '#7A0410',
+        'light-secondary': '#15181D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E7EB',
+        'light-on-secondary-container': '#15181D',
+        'light-tertiary': '#5B626C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F3F4F6',
+        'light-on-tertiary-container': '#15181D',
+        'light-error': '#D90A1E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDE8EA',
+        'light-on-error-container': '#7A0410',
+        'light-background': '#F3F4F6',
+        'light-on-background': '#15181D',
+        'light-surface': '#F3F4F6',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9FAFB',
+        'light-surface-container': '#F3F4F6',
+        'light-surface-container-high': '#E5E7EB',
+        'light-surface-container-highest': '#D1D5DB',
+        'light-on-surface': '#15181D',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#5B626C',
+        'light-outline': '#5B626C',
+        'light-outline-variant': '#E2E5EA',
+        'light-inverse-surface': '#15181D',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#FF8A93',
+        'light-price-drop': '#0B7A4B',
+        'light-on-price-drop': '#FFFFFF',
+        'light-price-drop-container': '#E6F4EE',
+        'light-on-price-drop-container': '#095C38',
+        'light-price-up': '#D90A1E',
+        'light-on-price-up': '#FFFFFF',
+        'light-price-up-container': '#FDE8EA',
+        'light-on-price-up-container': '#7A0410',
+        'light-best-value': '#E6F4EE',
+        'light-on-best-value': '#095C38',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002681',
+        'dark-primary-container': '#1E4FD8',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2D62',
+        'dark-secondary-container': '#35437A',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#822800',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#EF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#1E4FD8',
+        'dark-price-drop': '#4CC38A',
+        'dark-on-price-drop': '#00391A',
+        'dark-price-drop-container': '#1F3A2C',
+        'dark-on-price-drop-container': '#91F8AD',
+        'dark-price-up': '#EF6B6B',
+        'dark-on-price-up': '#410003',
+        'dark-price-up-container': '#93000E',
+        'dark-on-price-up-container': '#FFDAD6',
+        'dark-best-value': '#1F3A2C',
+        'dark-on-best-value': '#91F8AD',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'screen-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-rounded { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col md:flex-row bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Desktop/Tablet NavigationRail (>= 768px) -->
+    <aside class="hidden md:flex flex-col items-center w-20 py-lg gap-lg bg-light-surface-container border-r border-light-outline-variant shrink-0 sticky top-0 min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <a href="../suche/Suche.html" class="flex flex-col items-center gap-xs">
+        <span class="inline-flex items-center justify-center w-14 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">search</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Suche</span>
+      </a>
+      <a href="../vergleich/Vergleich.html" class="flex flex-col items-center gap-xs">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">compare_arrows</span>
+          <span data-design-text-token="label-sm" class="absolute -top-1 right-1 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Vergleich</span>
+      </a>
+      <a href="../merkliste/Merkliste.html" class="flex flex-col items-center gap-xs">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1 right-3 w-2 h-2 rounded-full bg-light-primary" aria-label="Ungelesene Preisänderungen"></span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Merkliste</span>
+      </a>
+      <div class="flex flex-col items-center gap-xs">
+        <span class="inline-flex items-center justify-center w-14 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Einstellungen</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col pb-24 md:pb-lg">
+      <!-- Top Bar -->
+      <header class="px-screen-margin pt-lg pb-md">
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Einstellungen</h1>
+      </header>
+
+      <div class="px-screen-margin flex flex-col gap-lg max-w-2xl">
+
+        <!-- Section: Mitteilungen -->
+        <section class="flex flex-col gap-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant px-xs">Mitteilungen</h2>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="material-symbols-rounded text-[22px] text-light-primary shrink-0" aria-hidden="true">notifications_active</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Preisalarme (Push)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bei Preissenkung oder Verkauf</span>
+                </div>
+              </div>
+              <button id="push-switch" type="button" role="switch" aria-checked="true" aria-label="Preisalarme umschalten" onclick="togglePushSwitch()" class="relative inline-flex items-center w-11 h-6 rounded-full bg-light-primary border border-light-primary transition-colors duration-state-change shrink-0">
+                <span id="push-thumb" class="inline-block w-4 h-4 rounded-full bg-light-on-primary translate-x-6 transition-transform duration-state-change"></span>
+              </button>
+            </div>
+            <div class="p-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">trending_down</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Mindest-Ersparnis</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Alle Beträge melden</span>
+                </div>
+              </div>
+              <span class="material-symbols-rounded text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Darstellung & Sprache -->
+        <section class="flex flex-col gap-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant px-xs">Darstellung &amp; Sprache</h2>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant">
+            <div class="p-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">contrast</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Design</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Systemstandard (Hell / Dunkel)</span>
+                </div>
+              </div>
+              <span class="material-symbols-rounded text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+            <div class="p-md flex items-center justify-between gap-md">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">language</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Sprache &amp; Region</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Deutsch (Deutschland · EUR)</span>
+                </div>
+              </div>
+              <span class="material-symbols-rounded text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section: Daten & Speicher -->
+        <section class="flex flex-col gap-sm">
+          <h2 data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant px-xs">Daten &amp; App</h2>
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant">
+            <button type="button" onclick="showToast(&#39;Vergleichsliste geleert&#39;)" class="w-full text-left p-md flex items-center justify-between gap-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">delete_sweep</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Vergleichsliste leeren</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3 Fahrzeuge lokal gespeichert</span>
+                </div>
+              </div>
+            </button>
+            <a href="../willkommen/Willkommen.html" class="p-md flex items-center justify-between gap-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <div class="flex items-center gap-md min-w-0">
+                <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">info</span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">App-Einführung ansehen</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">AutoFinder v1.0.0 · Geräte-ID af-94c2</span>
+                </div>
+              </div>
+              <span class="material-symbols-rounded text-[20px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Mobile Bottom NavigationBar (< 768px) -->
+    <nav aria-label="Hauptnavigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container border-t border-light-outline-variant px-sm py-sm grid grid-cols-4 items-center">
+      <a href="../suche/Suche.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
+        <span class="inline-flex items-center justify-center w-14 h-8 rounded-full">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">search</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Suche</span>
+      </a>
+      <a href="../vergleich/Vergleich.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">compare_arrows</span>
+          <span data-design-text-token="label-sm" class="absolute -top-0.5 right-1 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Vergleich</span>
+      </a>
+      <a href="../merkliste/Merkliste.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-1 right-3 w-2 h-2 rounded-full bg-light-primary" aria-label="Ungelesene Preisänderungen"></span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Merkliste</span>
+      </a>
+      <a href="../einstellungen/Einstellungen.html" class="flex flex-col items-center gap-xs text-light-on-surface">
+        <span class="inline-flex items-center justify-center w-14 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Einstellungen</span>
+      </a>
+    </nav>
+
+    <!-- SnackBar Toast -->
+    <div id="toast" hidden role="status" class="fixed bottom-24 md:bottom-6 inset-x-4 max-w-md mx-auto z-50 rounded-md bg-light-inverse-surface text-light-inverse-on-surface px-md py-sm flex items-center justify-between gap-md">
+      <span id="toast-text" data-design-text-token="body-md" class="font-body text-body-md">Vergleichsliste geleert</span>
+    </div>
+
+  </div>
+
+  <script>
+    function togglePushSwitch() {
+      var btn = document.getElementById('push-switch');
+      var thumb = document.getElementById('push-thumb');
+      var active = btn.getAttribute('aria-checked') === 'true';
+      var next = !active;
+      btn.setAttribute('aria-checked', String(next));
+      if (next) {
+        btn.classList.remove('bg-light-surface-container-highest', 'border-light-outline');
+        btn.classList.add('bg-light-primary', 'border-light-primary');
+        thumb.classList.remove('bg-light-outline', 'translate-x-1');
+        thumb.classList.add('bg-light-on-primary', 'translate-x-6');
+      } else {
+        btn.classList.add('bg-light-surface-container-highest', 'border-light-outline');
+        btn.classList.remove('bg-light-primary', 'border-light-primary');
+        thumb.classList.add('bg-light-outline', 'translate-x-1');
+        thumb.classList.remove('bg-light-on-primary', 'translate-x-6');
+      }
+    }
+    var toastTimer;
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.hidden = true; }, 3000);
+    }
+  </script>
+
+
+</body></html>

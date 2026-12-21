@@ -1,4 +1,5 @@
 import 'package:app/domain/models/car.dart';
+import 'package:app/domain/models/equipment.dart';
 import 'package:app/domain/models/fuel.dart';
 import 'package:app/domain/models/transmission.dart';
 
@@ -17,6 +18,7 @@ Car testCar({
   int powerPs = 130,
   double? consumption = 5.4,
   bool isSold = false,
+  List<Equipment> equipment = const [],
 }) =>
     Car(
       id: id,
@@ -38,4 +40,6 @@ Car testCar({
       isSold: isSold,
       listedAt: DateTime(2026, 12),
       consumptionL100km: consumption,
+      sellerPhone: '+498999998123',
+      equipment: equipment,
     );

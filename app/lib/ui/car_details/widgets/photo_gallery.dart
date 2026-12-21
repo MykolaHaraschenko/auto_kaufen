@@ -68,7 +68,7 @@ class _PhotoGalleryState extends State<PhotoGallery> {
             bottom: 16,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: theme.colorScheme.inverseSurface.withValues(alpha: 0.7),
+                color: theme.colorScheme.inverseSurface.withValues(alpha: 0.85),
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Padding(

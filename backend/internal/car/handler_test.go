@@ -21,6 +21,8 @@ type fakeStore struct {
 	lastFilter Filter
 	lastPage   [2]int
 	lastMakes  []string
+	equipment  []Equipment
+	inquiries  []string
 	err        error
 }
 
@@ -47,6 +49,15 @@ func (s *fakeStore) Get(_ context.Context, id string) (Car, error) {
 		return Car{}, ErrNotFound
 	}
 	return c, nil
+}
+
+func (s *fakeStore) Equipment(context.Context, string) ([]Equipment, error) {
+	return s.equipment, s.err
+}
+
+func (s *fakeStore) CreateInquiry(_ context.Context, carID, message string) error {
+	s.inquiries = append(s.inquiries, carID+": "+message)
+	return s.err
 }
 
 func (s *fakeStore) Exists(_ context.Context, id string) (bool, error) {
@@ -164,7 +175,8 @@ func TestGetCarJSONMatchesAppDTO(t *testing.T) {
 		"id", "make", "model", "variant", "price_eur", "previous_price_eur",
 		"first_registration_year", "mileage_km", "fuel", "transmission",
 		"power_ps", "color", "city", "image_urls", "description", "is_sold",
-		"listed_at", "consumption_l100km", "distance_km",
+		"listed_at", "consumption_l100km", "distance_km", "seller_type",
+		"seller_phone", "equipment",
 	} {
 		if _, ok := body[key]; !ok {
 			t.Errorf("missing key %q", key)
@@ -175,6 +187,53 @@ func TestGetCarJSONMatchesAppDTO(t *testing.T) {
 	}
 	if body["consumption_l100km"] != nil || body["previous_price_eur"] != 19990.0 {
 		t.Errorf("nullable fields: %v %v", body["consumption_l100km"], body["previous_price_eur"])
+	}
+}
+
+func TestGetCarEquipment(t *testing.T) {
+	store := &fakeStore{cars: map[string]Car{golf.ID: golf}}
+	_, body := serve(t, store, "/api/v1/cars/c0001")
+	if items, ok := body["equipment"].([]any); !ok || len(items) != 0 {
+		t.Errorf("equipment must be [] not null: %v", body["equipment"])
+	}
+
+	store.equipment = []Equipment{{ID: "tempomat", Category: "comfort", Group: "Fahren & Parken", Name: "Tempomat"}}
+	_, body = serve(t, store, "/api/v1/cars/c0001")
+	want := []any{map[string]any{
+		"id": "tempomat", "category": "comfort", "group": "Fahren & Parken", "name": "Tempomat",
+	}}
+	if !reflect.DeepEqual(body["equipment"], want) {
+		t.Errorf("equipment = %v", body["equipment"])
+	}
+}
+
+func TestCreateInquiry(t *testing.T) {
+	sold := golf
+	sold.ID, sold.IsSold = "c0002", true
+	store := &fakeStore{cars: map[string]Car{golf.ID: golf, sold.ID: sold}}
+	mux := http.NewServeMux()
+	NewHandler(NewService(store), slog.New(slog.NewTextHandler(io.Discard, nil))).Register(mux)
+
+	for _, tc := range []struct {
+		id, body string
+		want     int
+	}{
+		{"c0001", `{"message":"  Noch da? "}`, http.StatusNoContent},
+		{"c0001", `{"message":"   "}`, http.StatusBadRequest},
+		{"c0001", `{"message":"` + strings.Repeat("ä", MaxMessageLength+1) + `"}`, http.StatusBadRequest},
+		{"c0001", `nope`, http.StatusBadRequest},
+		{"c0002", `{"message":"Hallo"}`, http.StatusConflict},
+		{"c9999", `{"message":"Hallo"}`, http.StatusNotFound},
+	} {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest(http.MethodPost,
+			"/api/v1/cars/"+tc.id+"/inquiries", strings.NewReader(tc.body)))
+		if rec.Code != tc.want {
+			t.Errorf("%s %.30s: status %d, want %d", tc.id, tc.body, rec.Code, tc.want)
+		}
+	}
+	if !reflect.DeepEqual(store.inquiries, []string{"c0001: Noch da?"}) {
+		t.Errorf("stored = %q", store.inquiries)
 	}
 }
 

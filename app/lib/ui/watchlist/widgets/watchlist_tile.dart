@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:app/l10n/l10n.dart';
 import 'package:app/routing/routes.dart';
-import 'package:app/ui/core/theme/price_colors.dart';
 import 'package:app/ui/core/widgets/car_image.dart';
 import 'package:app/ui/core/widgets/skeleton.dart';
+import 'package:app/ui/core/widgets/tone_badge.dart';
 import 'package:app/ui/watchlist/bloc/watchlist_cubit.dart';
 import 'package:app/utils/formatters.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -129,7 +129,11 @@ class WatchlistTile extends StatelessWidget {
                           ),
                         ),
                         if (car.isSold)
-                          _SoldBadge(label: l10n.sold)
+                          ToneBadge(
+                            text: l10n.sold,
+                            background: scheme.error,
+                            foreground: scheme.onError,
+                          )
                         else
                           _ChangeLine(item: item),
                       ],
@@ -165,40 +169,20 @@ class _ChangeLine extends StatelessWidget {
     final theme = Theme.of(context);
     final delta = item.changeSinceSubscribeEur;
     final amount = Formatters.price(delta.abs());
-    final (text, color) = switch (delta) {
-      < 0 => (l10n.dropSinceSubscribe(amount), context.priceColors.drop),
-      > 0 => (l10n.riseSinceSubscribe(amount), context.priceColors.rise),
-      _ => (l10n.priceUnchanged, theme.colorScheme.onSurfaceVariant),
-    };
-    return Text(
-      text,
-      style: theme.textTheme.labelLarge?.copyWith(color: color),
-    );
-  }
-}
-
-class _SoldBadge extends StatelessWidget {
-  const _SoldBadge({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        child: Text(
-          label,
-          style: theme.textTheme.labelMedium?.copyWith(
-            color: theme.colorScheme.onErrorContainer,
-          ),
+    if (delta == 0) {
+      return Text(
+        l10n.priceUnchanged,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
         ),
-      ),
+      );
+    }
+    return ToneBadge.price(
+      context,
+      isDrop: delta < 0,
+      text: delta < 0
+          ? l10n.dropSinceSubscribe(amount)
+          : l10n.riseSinceSubscribe(amount),
     );
   }
 }

@@ -9,6 +9,8 @@ import (
 	"net/url"
 	"slices"
 	"strconv"
+
+	"github.com/autofinder/backend/internal/httpx"
 )
 
 // Handler exposes the service over HTTP.
@@ -28,6 +30,7 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/v1/cars/count", h.count)
 	mux.HandleFunc("GET /api/v1/cars/{id}", h.get)
 	mux.HandleFunc("GET /api/v1/cars/{id}/price-history", h.priceHistory)
+	mux.HandleFunc("POST /api/v1/cars/{id}/inquiries", h.createInquiry)
 	mux.HandleFunc("GET /api/v1/makes", h.makes)
 	mux.HandleFunc("GET /api/v1/models", h.models)
 	mux.HandleFunc("GET /healthz", h.health)
@@ -74,6 +77,29 @@ func (h *Handler) priceHistory(w http.ResponseWriter, r *http.Request) {
 	h.respond(w, r, points, err)
 }
 
+// createInquiry stores a message to the seller («Auto anfragen»).
+func (h *Handler) createInquiry(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		Message string `json:"message"`
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, 16<<10)
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		h.badRequest(w, errors.New("invalid JSON body"))
+		return
+	}
+	err := h.svc.CreateInquiry(r.Context(), r.PathValue("id"), body.Message)
+	switch {
+	case errors.Is(err, ErrInvalidMessage):
+		h.badRequest(w, err)
+	case errors.Is(err, ErrSold):
+		httpx.WriteJSON(w, http.StatusConflict, httpx.ErrorBody{Error: err.Error()})
+	case err != nil:
+		h.respond(w, r, nil, err)
+	default:
+		w.WriteHeader(http.StatusNoContent)
+	}
+}
+
 func (h *Handler) makes(w http.ResponseWriter, r *http.Request) {
 	makes, err := h.svc.Makes(r.Context())
 	h.respond(w, r, makes, err)
@@ -87,38 +113,28 @@ func (h *Handler) models(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) health(w http.ResponseWriter, r *http.Request) {
 	if err := h.svc.Healthy(r.Context()); err != nil {
 		h.log.ErrorContext(r.Context(), "health check failed", "err", err)
-		writeJSON(w, http.StatusServiceUnavailable, map[string]string{"status": "unavailable"})
+		httpx.WriteJSON(w, http.StatusServiceUnavailable, map[string]string{"status": "unavailable"})
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+	httpx.WriteJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 }
 
 // respond writes v, or maps err to 404 / 500.
 func (h *Handler) respond(w http.ResponseWriter, r *http.Request, v any, err error) {
 	switch {
 	case errors.Is(err, ErrNotFound):
-		writeJSON(w, http.StatusNotFound, errorBody{Error: "not found"})
+		httpx.WriteJSON(w, http.StatusNotFound, httpx.ErrorBody{Error: "not found"})
 	case err != nil:
 		h.log.ErrorContext(r.Context(), "request failed",
 			"path", r.URL.Path, "err", err)
-		writeJSON(w, http.StatusInternalServerError, errorBody{Error: "internal error"})
+		httpx.WriteJSON(w, http.StatusInternalServerError, httpx.ErrorBody{Error: "internal error"})
 	default:
-		writeJSON(w, http.StatusOK, v)
+		httpx.WriteJSON(w, http.StatusOK, v)
 	}
 }
 
 func (h *Handler) badRequest(w http.ResponseWriter, err error) {
-	writeJSON(w, http.StatusBadRequest, errorBody{Error: err.Error()})
-}
-
-type errorBody struct {
-	Error string `json:"error"`
-}
-
-func writeJSON(w http.ResponseWriter, status int, v any) {
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(v)
+	httpx.WriteJSON(w, http.StatusBadRequest, httpx.ErrorBody{Error: err.Error()})
 }
 
 // parseFilter reads the search parameters shared by /cars and /cars/count.

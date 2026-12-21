@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoFinder — Deals des Tages</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-seed': '#D90A1E',
+        'light-primary': '#D90A1E',
+        'light-primary-hover': '#A80616',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FDE8EA',
+        'light-on-primary-container': '#7A0410',
+        'light-secondary': '#15181D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5E7EB',
+        'light-on-secondary-container': '#15181D',
+        'light-tertiary': '#5B626C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F3F4F6',
+        'light-on-tertiary-container': '#15181D',
+        'light-error': '#D90A1E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDE8EA',
+        'light-on-error-container': '#7A0410',
+        'light-background': '#F3F4F6',
+        'light-on-background': '#15181D',
+        'light-surface': '#F3F4F6',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9FAFB',
+        'light-surface-container': '#F3F4F6',
+        'light-surface-container-high': '#E5E7EB',
+        'light-surface-container-highest': '#D1D5DB',
+        'light-on-surface': '#15181D',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#5B626C',
+        'light-outline': '#5B626C',
+        'light-outline-variant': '#E2E5EA',
+        'light-inverse-surface': '#15181D',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#FF8A93',
+        'light-price-drop': '#0B7A4B',
+        'light-on-price-drop': '#FFFFFF',
+        'light-price-drop-container': '#E6F4EE',
+        'light-on-price-drop-container': '#095C38',
+        'light-price-up': '#D90A1E',
+        'light-on-price-up': '#FFFFFF',
+        'light-price-up-container': '#FDE8EA',
+        'light-on-price-up-container': '#7A0410',
+        'light-best-value': '#E6F4EE',
+        'light-on-best-value': '#095C38',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002681',
+        'dark-primary-container': '#1E4FD8',
+        'dark-on-primary-container': '#DCE1FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2D62',
+        'dark-secondary-container': '#35437A',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5C1A00',
+        'dark-tertiary-container': '#822800',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#EF6B6B',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#1E4FD8',
+        'dark-price-drop': '#4CC38A',
+        'dark-on-price-drop': '#00391A',
+        'dark-price-drop-container': '#1F3A2C',
+        'dark-on-price-drop-container': '#91F8AD',
+        'dark-price-up': '#EF6B6B',
+        'dark-on-price-up': '#410003',
+        'dark-price-up-container': '#93000E',
+        'dark-on-price-up-container': '#FFDAD6',
+        'dark-best-value': '#1F3A2C',
+        'dark-on-best-value': '#91F8AD',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'screen-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-secondary text-light-on-primary font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between bg-gradient-to-b from-light-primary via-light-primary-hover to-light-secondary relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Story Progress & Header -->
+    <header class="px-screen-margin pt-md pb-sm flex flex-col gap-sm z-10">
+      <!-- 5 Story Progress Segments -->
+      <div class="grid grid-cols-5 gap-xs" role="tablist" aria-label="Aktions-Stories">
+        <button type="button" onclick="setSlide(0)" aria-label="Deals des Tages" class="story-bar h-1 rounded-full bg-light-on-primary transition-opacity duration-state-change"></button>
+        <button type="button" onclick="setSlide(1)" aria-label="Preisknaller" class="story-bar h-1 rounded-full bg-light-on-primary/35 transition-opacity duration-state-change"></button>
+        <button type="button" onclick="setSlide(2)" aria-label="0 % Leasing" class="story-bar h-1 rounded-full bg-light-on-primary/35 transition-opacity duration-state-change"></button>
+        <button type="button" onclick="setSlide(3)" aria-label="Winter-Paket" class="story-bar h-1 rounded-full bg-light-on-primary/35 transition-opacity duration-state-change"></button>
+        <button type="button" onclick="setSlide(4)" aria-label="E-Auto Bonus" class="story-bar h-1 rounded-full bg-light-on-primary/35 transition-opacity duration-state-change"></button>
+      </div>
+
+      <!-- Author / Promo Row & Close -->
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-primary shrink-0">
+            <span class="material-symbols-rounded text-[20px]" aria-hidden="true">percent</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span id="story-source" data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-primary truncate">AutoFinder · Deals des Tages</span>
+            <span id="story-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary">Geprüfte Angebote · Bis 31.12.</span>
+          </div>
+        </div>
+        <div class="flex items-center shrink-0">
+          <button type="button" onclick="showToast('Aktions-Link kopiert')" aria-label="Aktion teilen" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-primary hover:bg-light-on-primary/15 transition-colors duration-state-change">
+            <span class="material-symbols-rounded text-[22px]" aria-hidden="true">share</span>
+          </button>
+          <a href="../suche/Suche.html" aria-label="Schließen" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-primary hover:bg-light-on-primary/15 transition-colors duration-state-change">
+            <span class="material-symbols-rounded text-[24px]" aria-hidden="true">close</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Story Centerpiece -->
+    <main class="px-screen-margin py-md flex-1 flex flex-col justify-center gap-lg z-10">
+      <!-- Headline -->
+      <div class="flex flex-col items-center text-center gap-xs">
+        <span id="story-badge" data-design-text-token="label-md" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md">
+          Top-Aktion
+        </span>
+        <h1 id="story-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary text-balance">
+          Starke Vorteile auf geprüfte Gebrauchtwagen
+        </h1>
+      </div>
+
+      <!-- Featured Deal Card + Benefit Pills -->
+      <div class="flex flex-col gap-md">
+        <!-- Featured Car Preview -->
+        <a href="../fahrzeugdetails/Fahrzeugdetails.html" class="block rounded-lg overflow-hidden bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+          <div class="relative aspect-[16/9] bg-light-surface-container overflow-hidden">
+            <img id="story-img" src="images/image_1.png" alt="VW Golf 1.5 TSI" class="w-full h-full object-cover">
+            <span id="story-discount" data-design-text-token="label-md" class="absolute top-sm left-sm px-sm py-xs rounded-md bg-light-primary text-light-on-primary font-label text-label-md tabular-nums">
+              −15 % Deal
+            </span>
+          </div>
+          <div class="p-md flex items-center justify-between gap-sm">
+            <div class="flex flex-col min-w-0">
+              <span id="story-car" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">VW Golf 1.5 TSI</span>
+              <span id="story-specs" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">2019 · 85.000 km · Automatik</span>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span id="story-price" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums">18.990 €</span>
+              <span id="story-saving" data-design-text-token="label-sm" class="inline-flex items-center px-xs py-0 rounded-sm bg-light-price-drop-container text-light-on-price-drop-container font-label text-label-sm tabular-nums">
+                ↓ 1.200 €
+              </span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4 Highlight Benefit Chips -->
+        <div class="grid grid-cols-2 gap-sm">
+          <div class="rounded-md bg-light-surface-container-lowest text-light-on-surface px-md py-sm flex items-center gap-xs">
+            <span class="material-symbols-rounded text-[18px] text-light-primary shrink-0" aria-hidden="true">sell</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Bis −1.500 € Rabatt</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-lowest text-light-on-surface px-md py-sm flex items-center gap-xs">
+            <span class="material-symbols-rounded text-[18px] text-light-primary shrink-0" aria-hidden="true">account_balance</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">0 % Finanzierung</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-lowest text-light-on-surface px-md py-sm flex items-center gap-xs">
+            <span class="material-symbols-rounded text-[18px] text-light-primary shrink-0" aria-hidden="true">ac_unit</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Inkl. Winter-Paket</span>
+          </div>
+          <div class="rounded-md bg-light-price-drop text-light-on-price-drop px-md py-sm flex items-center gap-xs">
+            <span class="material-symbols-rounded text-[18px] shrink-0" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Sofort verfügbar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Prev / Next Controls -->
+      
+    </main>
+
+    <!-- Bottom White Card Footer with CTA -->
+    
+
+    <!-- Toast -->
+    <div id="toast" hidden="" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-md py-sm rounded-md bg-light-inverse-surface text-light-inverse-on-surface font-body text-body-md whitespace-nowrap">
+      <span id="toast-text" data-design-text-token="body-md">Aktions-Link kopiert</span>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="bb90c08785fbb27c===../../images/car_vw_golf.jpg|||1a5b3b07eba2dffd===../../images/car_mazda3.jpg|||860c5cf8deca750f===../../images/car_skoda_octavia.jpg|||bb90c08785fbb27c===../../images/car_vw_golf.jpg|||427fcf1511b84e1f===../../images/car_audi_a3.jpg">
+    const slides = [
+      {
+        source: 'AutoFinder · Deals des Tages',
+        meta: 'Geprüfte Angebote · Bis 31.12.',
+        badge: 'Top-Aktion',
+        title: 'Starke Vorteile auf geprüfte Gebrauchtwagen',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBil9zTdLI8E43xiM5X1lDI0Hcfl42kpQ3X5F8vP9dI2JxJjIqmObY1tUB-maKmFtKXwQZ_kL6wsXf58VLBS_0pz5BdNqRKL7q4iY5SGl9HsU5HG4aErRZ94YsiLi28E39ZccBP6di8D9dw3ypUL2GR0MQB8zBuqFD0HvbZVf_37vjFVI11er2bQKmz7yO75gREKXsGIMF-EdrcDmMe1Rnp-pCl6RI8pzQavAvhP7cc6oId1OI',
+        discount: '−15 % Deal',
+        car: 'VW Golf 1.5 TSI',
+        specs: '2019 · 85.000 km · Automatik',
+        price: '18.990 €',
+        saving: '↓ 1.200 €',
+        desc: 'Entdecke geprüfte Angebote unter 30.000 € mit direktem Preisvorteil und transparentem Preisverlauf.',
+        cta: 'Alle 24 Deal-Fahrzeuge ansehen'
+      },
+      {
+        source: 'AutoFinder · Preisknaller',
+        meta: 'Stark reduziert · Limitiert',
+        badge: 'Bis −15 %',
+        title: 'Deutliche Preissenkungen diese Woche',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrCApBkfJXB0GECy-AbdJs8Rk__r9qguC3iKEy3z1Bma51vO0N9x-xAVXlyr0B-KH2IpgAzJSyZPieAVHvNDRiJOvwtIvw-avIYuf5JTaYH2biT1fHSPgu0gehRdn1wWUrLIWElhFQXaayG_aI8IgLzZ-BY3_zr08Q0el8p2kAE7Ieis5O1clZlb8xcPdO68tsOEulIcp3EKAz2_0WU3ZpcGIX8ua4ayE6pKzw_Zt1Z46hgIz0o',
+        discount: '−15 % Preisdrop',
+        car: 'Mazda3 2.0 Skyactiv-G',
+        specs: '2020 · 54.200 km · Automatik',
+        price: '19.750 €',
+        saving: '↓ 750 €',
+        desc: 'Fahrzeuge mit nachweislich gesenktem Händlerpreis im Vergleich zu den letzten 60 Tagen.',
+        cta: '14 Preisknaller anzeigen'
+      },
+      {
+        source: 'AutoFinder · 0 % Leasing',
+        meta: 'Ohne Anzahlung · Flexibel',
+        badge: '0 % Zinsen',
+        title: 'Monatlich planen ohne Zinsaufschlag',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDSa9-GhhjxZiL3chxyA4qDDuF-fD0N3yGoC-C2x6uYtKOxq0Vza9Yk0KBF2g1q6YSR8px-h0XpfiLDtX4u5a4sVDcWZHPDUIrfAmC8eMM7WXPHbSv0J0d5dg9rtaShTWpryvWzzJU_zLMThERkJe9xojl3Ni2AAzU_Ke5gYw6BPay-NrNYyku-HcMCPnaL4-JJTCrCqzOts7xz2OSuxhcbyOVchnHpL_4LHf4hjlDAE0hrc1j3oN1oi1cl',
+        discount: '0 % Leasing',
+        car: 'Škoda Octavia Combi 1.5 TSI',
+        specs: '2020 · 62.400 km · Automatik',
+        price: '21.450 €',
+        saving: '↓ 600 €',
+        desc: 'Ausgewählte Jahres- und Gebrauchtwagen mit 0 %-Finanzierung oder Leasing ohne versteckte Gebühren.',
+        cta: '18 Leasing-Deals ansehen'
+      },
+      {
+        source: 'AutoFinder · Winter-Paket',
+        meta: 'Saison-Vorteil · Inklusive',
+        badge: 'Winter-Check',
+        title: 'Startklar für die kalte Jahreszeit',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrBil9zTdLI8E43xiM5X1lDI0Hcfl42kpQ3X5F8vP9dI2JxJjIqmObY1tUB-maKmFtKXwQZ_kL6wsXf58VLBS_0pz5BdNqRKL7q4iY5SGl9HsU5HG4aErRZ94YsiLi28E39ZccBP6di8D9dw3ypUL2GR0MQB8zBuqFD0HvbZVf_37vjFVI11er2bQKmz7yO75gREKXsGIMF-EdrcDmMe1Rnp-pCl6RI8pzQavAvhP7cc6oId1OI',
+        discount: 'Winter-Paket',
+        car: 'VW Golf 1.5 TSI Comfortline',
+        specs: '2019 · 85.000 km · Sitzheizung',
+        price: '18.990 €',
+        saving: '↓ 1.200 €',
+        desc: 'Inklusive Winterkompletträdern auf Alufelgen, Sitzheizung und neuem HU/AU-Check.',
+        cta: '11 Winter-Angebote ansehen'
+      },
+      {
+        source: 'AutoFinder · E-Auto Bonus',
+        meta: 'Elektro & Hybrid · Sofort',
+        badge: 'E-Mobilität',
+        title: 'Günstig elektrisch einsteigen',
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAh3WTMZ82sSeRBBZr9lRqEHLFzzEmql2U4iQLUYxaaonM6m6_oaRoPCDAQ0LJOb28DpJJsyO0vV6MTDONFqL5tyQEF0Uh1oIKUXgVs-P40ZkwzQ3lXlqr3vvgGyi_xm4g_CHfPF51kOi2ZLUnTRKiqM-TMzayzm-j4FkEI4OQay6KoQwcCPOcDTeVsieFkiPXAnBWSPNj2e7M2j8P1eEpMv-T5prq4J4W-CFWQ5T5g-HhIiNk',
+        discount: 'E-Bonus',
+        car: 'Audi A3 Sportback TFSI e',
+        specs: '2021 · 41.000 km · Hybrid',
+        price: '24.890 €',
+        saving: '↓ 950 €',
+        desc: 'Junge Elektro- und Plug-in-Hybrid-Modelle mit geprüftem Batterie-Zertifikat.',
+        cta: '9 E-Auto-Deals ansehen'
+      }
+    ];
+
+    let current = 0;
+
+    function setSlide(idx) {
+      current = (idx + slides.length) % slides.length;
+      const s = slides[current];
+      document.getElementById('story-source').textContent = s.source;
+      document.getElementById('story-meta').textContent = s.meta;
+      document.getElementById('story-badge').textContent = s.badge;
+      document.getElementById('story-title').textContent = s.title;
+      document.getElementById('story-img').src = s.img;
+      document.getElementById('story-img').alt = s.car;
+      document.getElementById('story-discount').textContent = s.discount;
+      document.getElementById('story-car').textContent = s.car;
+      document.getElementById('story-specs').textContent = s.specs;
+      document.getElementById('story-price').textContent = s.price;
+      document.getElementById('story-saving').textContent = s.saving;
+      document.getElementById('story-desc').textContent = s.desc;
+      document.getElementById('story-cta').textContent = s.cta;
+      document.getElementById('story-counter').textContent = (current + 1) + ' / ' + slides.length;
+      document.querySelectorAll('.story-bar').forEach((bar, i) => {
+        bar.classList.toggle('bg-light-on-primary', i <= current);
+        bar.classList.toggle('bg-light-on-primary/35', i > current);
+      });
+    }
+
+    function stepSlide(delta) {
+      setSlide(current + delta);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      t.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+    }
+  </script>
+
+
+<iframe data-snapdom-internal="" aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

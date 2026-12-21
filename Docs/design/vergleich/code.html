@@ -10,51 +10,52 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'brand-seed': '#1E4FD8',
-        'light-primary': '#1E4FD8',
+        'brand-seed': '#D90A1E',
+        'light-primary': '#D90A1E',
+        'light-primary-hover': '#A80616',
         'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#DCE1FF',
-        'light-on-primary-container': '#001551',
-        'light-secondary': '#4D5B94',
+        'light-primary-container': '#FDE8EA',
+        'light-on-primary-container': '#7A0410',
+        'light-secondary': '#15181D',
         'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#DCE1FF',
-        'light-on-secondary-container': '#03164D',
-        'light-tertiary': '#7F2700',
+        'light-secondary-container': '#E5E7EB',
+        'light-on-secondary-container': '#15181D',
+        'light-tertiary': '#5B626C',
         'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#FFDBCF',
-        'light-on-tertiary-container': '#380D00',
-        'light-error': '#C62828',
+        'light-tertiary-container': '#F3F4F6',
+        'light-on-tertiary-container': '#15181D',
+        'light-error': '#D90A1E',
         'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#410002',
-        'light-background': '#FAF8FF',
-        'light-on-background': '#1A1B23',
-        'light-surface': '#FAF8FF',
-        'light-surface-dim': '#D9D9E4',
-        'light-surface-bright': '#FAF8FF',
+        'light-error-container': '#FDE8EA',
+        'light-on-error-container': '#7A0410',
+        'light-background': '#F3F4F6',
+        'light-on-background': '#15181D',
+        'light-surface': '#F3F4F6',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
         'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F3F2FE',
-        'light-surface-container': '#EDEDF8',
-        'light-surface-container-high': '#E8E7F3',
-        'light-surface-container-highest': '#E2E1ED',
-        'light-on-surface': '#1A1B23',
-        'light-surface-variant': '#E0E1F4',
-        'light-on-surface-variant': '#434655',
-        'light-outline': '#747686',
-        'light-outline-variant': '#C4C5D7',
-        'light-inverse-surface': '#2E3039',
-        'light-inverse-on-surface': '#F0F0FB',
-        'light-inverse-primary': '#B7C4FF',
-        'light-price-drop': '#1B8A4B',
-        'light-on-price-drop': '#0A0A0A',
-        'light-price-drop-container': '#E8F5EE',
-        'light-on-price-drop-container': '#0E4F2A',
-        'light-price-up': '#C62828',
+        'light-surface-container-low': '#F9FAFB',
+        'light-surface-container': '#F3F4F6',
+        'light-surface-container-high': '#E5E7EB',
+        'light-surface-container-highest': '#D1D5DB',
+        'light-on-surface': '#15181D',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#5B626C',
+        'light-outline': '#5B626C',
+        'light-outline-variant': '#E2E5EA',
+        'light-inverse-surface': '#15181D',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#FF8A93',
+        'light-price-drop': '#0B7A4B',
+        'light-on-price-drop': '#FFFFFF',
+        'light-price-drop-container': '#E6F4EE',
+        'light-on-price-drop-container': '#095C38',
+        'light-price-up': '#D90A1E',
         'light-on-price-up': '#FFFFFF',
-        'light-price-up-container': '#FFDAD6',
-        'light-on-price-up-container': '#410003',
-        'light-best-value': '#E8F5EE',
-        'light-on-best-value': '#0E4F2A',
+        'light-price-up-container': '#FDE8EA',
+        'light-on-price-up-container': '#7A0410',
+        'light-best-value': '#E6F4EE',
+        'light-on-best-value': '#095C38',
         'dark-primary': '#B7C4FF',
         'dark-on-primary': '#002681',
         'dark-primary-container': '#1E4FD8',
@@ -185,6 +186,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="absolute top-1 right-3 w-2 h-2 rounded-full bg-light-primary" aria-label="Ungelesene Preisänderungen"></span>
         </span>
         <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Merkliste</span>
+      </a>
+      <a href="../einstellungen/Einstellungen.html" class="flex flex-col items-center gap-xs">
+        <span class="inline-flex items-center justify-center w-14 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">settings</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Einstellungen</span>
       </a>
     </aside>
 
@@ -396,26 +403,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <!-- Mobile Bottom NavigationBar (< 768px) -->
-    <nav aria-label="Hauptnavigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container border-t border-light-outline-variant px-md py-sm grid grid-cols-3 items-center">
+    <nav aria-label="Hauptnavigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container border-t border-light-outline-variant px-sm py-sm grid grid-cols-4 items-center">
       <a href="../suche/Suche.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
-        <span class="inline-flex items-center justify-center w-16 h-8 rounded-full">
+        <span class="inline-flex items-center justify-center w-14 h-8 rounded-full">
           <span class="material-symbols-rounded text-[22px]" aria-hidden="true">search</span>
         </span>
         <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Suche</span>
       </a>
       <a href="../vergleich/Vergleich.html" class="flex flex-col items-center gap-xs text-light-on-surface">
-        <span class="relative inline-flex items-center justify-center w-16 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container">
           <span class="material-symbols-rounded text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">compare_arrows</span>
-          <span data-design-text-token="label-sm" class="absolute -top-0.5 right-2 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+          <span data-design-text-token="label-sm" class="absolute -top-0.5 right-1 min-w-4 h-4 px-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
         </span>
         <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Vergleich</span>
       </a>
       <a href="../merkliste/Merkliste.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
-        <span class="relative inline-flex items-center justify-center w-16 h-8 rounded-full">
+        <span class="relative inline-flex items-center justify-center w-14 h-8 rounded-full">
           <span class="material-symbols-rounded text-[22px]" aria-hidden="true">notifications</span>
-          <span class="absolute top-1 right-4 w-2 h-2 rounded-full bg-light-primary" aria-label="Ungelesene Preisänderungen"></span>
+          <span class="absolute top-1 right-3 w-2 h-2 rounded-full bg-light-primary" aria-label="Ungelesene Preisänderungen"></span>
         </span>
         <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Merkliste</span>
+      </a>
+      <a href="../einstellungen/Einstellungen.html" class="flex flex-col items-center gap-xs text-light-on-surface-variant">
+        <span class="inline-flex items-center justify-center w-14 h-8 rounded-full">
+          <span class="material-symbols-rounded text-[22px]" aria-hidden="true">settings</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Einstellungen</span>
       </a>
     </nav>
 

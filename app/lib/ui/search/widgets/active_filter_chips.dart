@@ -17,6 +17,7 @@ class ActiveFilterChips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
     final filter = context.select<SearchBloc, SearchFilter>(
       (b) => b.state.filter,
     );
@@ -34,14 +35,17 @@ class ActiveFilterChips extends StatelessWidget {
       child: Row(
         spacing: 8,
         children: [
-          FilterChip(
-            avatar: const Icon(Icons.tune_rounded, size: 18),
+          ActionChip(
+            avatar: Icon(Icons.tune_rounded, size: 18, color: scheme.onPrimary),
             label: Text(
               active == 0 ? l10n.filters : l10n.filtersActive(active),
             ),
-            selected: active > 0,
-            showCheckmark: false,
-            onSelected: (_) => onOpenFilters(),
+            labelStyle: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: scheme.onPrimary,
+                ),
+            backgroundColor: scheme.primary,
+            side: BorderSide(color: scheme.primary),
+            onPressed: onOpenFilters,
           ),
           FilterChip(
             label: Text(l10n.quickPriceMax(Formatters.price(quickMax))),

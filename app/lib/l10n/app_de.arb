@@ -268,5 +268,112 @@
         "type": "int"
       }
     }
+  },
+  "navSettings": "Einstellungen",
+  "welcomeSkip": "Überspringen",
+  "welcomeTitle": "Dein nächstes Auto. Ohne Preis-Überraschungen.",
+  "welcomeText": "Finde Gebrauchtwagen in Deutschland bis 30.000 €, behalte Preisänderungen im Blick und vergleiche Favoriten direkt.",
+  "welcomeSearchTitle": "Gezielt suchen",
+  "welcomeSearchText": "Preis, Kilometerstand und Baujahr sofort auf jeder Karte – mit präzisen Filtern.",
+  "welcomeAlertsTitle": "Preisalarme erhalten",
+  "welcomeAlertsText": "Wir benachrichtigen dich sofort, sobald der Preis sinkt oder das Fahrzeug verkauft ist.",
+  "welcomeCompareTitle": "Direkt vergleichen",
+  "welcomeCompareText": "Bis zu 4 Fahrzeuge nebeneinander mit automatischer Bestwert-Markierung.",
+  "welcomeStart": "Suche starten",
+  "welcomeNoAccount": "Ohne Registrierung direkt nutzbar",
+  "promotions": "Aktionen und Angebote",
+  "promotionSource": "AutoFinder · {title}",
+  "@promotionSource": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "promotionShareText": "{title} auf AutoFinder: {link}",
+  "@promotionShareText": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "promotionLinkCopied": "Aktions-Link kopiert",
+  "promotionShare": "Aktion teilen",
+  "promotionsEmpty": "Gerade keine Aktionen",
+  "close": "Schließen",
+  "equipmentExpandAll": "Alle öffnen",
+  "equipmentCollapseAll": "Alle schließen",
+  "equipmentComfort": "Komfort",
+  "equipmentMultimedia": "Multimedia",
+  "equipmentSafety": "Sicherheit",
+  "equipmentTransmission": "Getriebe",
+  "equipmentEnvironment": "Umwelt",
+  "equipmentExtras": "Extras",
+  "equipmentOther": "Weiteres",
+  "sellerPrivate": "Privatanbieter",
+  "sellerDealer": "Händler",
+  "call": "Telefonieren",
+  "callFailed": "Anruf nicht möglich. Nummer: {phone}",
+  "@callFailed": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "inquire": "Auto anfragen",
+  "inquiryMessageLabel": "Nachricht an den Anbieter",
+  "inquiryTemplate": "Hallo, ist der {title} noch verfügbar? Wann wäre eine Besichtigung möglich?",
+  "@inquiryTemplate": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "inquirySend": "Anfrage senden",
+  "inquirySent": "Anfrage an Anbieter gesendet",
+  "settingsNotifications": "Mitteilungen",
+  "settingsPush": "Preisalarme (Push)",
+  "settingsPushHint": "Bei Preissenkung oder Verkauf",
+  "settingsMinSaving": "Mindest-Ersparnis",
+  "settingsMinSavingAll": "Alle Beträge melden",
+  "settingsMinSavingFrom": "Ab {amount} melden",
+  "@settingsMinSavingFrom": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAppearance": "Sprache",
+  "settingsLanguage": "Sprache & Region",
+  "settingsLanguageValue": "Deutsch (Deutschland · EUR)",
+  "settingsData": "Daten & App",
+  "settingsClearCompare": "Vergleichsliste leeren",
+  "settingsCompareCount": "{count, plural, =0{Keine Fahrzeuge gespeichert} =1{1 Fahrzeug lokal gespeichert} other{{count} Fahrzeuge lokal gespeichert}}",
+  "@settingsCompareCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsCompareCleared": "Vergleichsliste geleert",
+  "settingsIntro": "App-Einführung ansehen",
+  "settingsAppInfo": "AutoFinder v{version} · Geräte-ID {id}",
+  "@settingsAppInfo": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "id": {
+        "type": "String"
+      }
+    }
   }
 }

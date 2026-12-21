@@ -1,11 +1,15 @@
 import 'package:app/config/di.dart';
+import 'package:app/domain/models/app_settings.dart';
 import 'package:app/domain/models/car.dart';
 import 'package:app/domain/models/paged.dart';
 import 'package:app/domain/models/search_filter.dart';
 import 'package:app/domain/models/watchlist_entry.dart';
 import 'package:app/domain/repositories/car_repository.dart';
 import 'package:app/domain/repositories/compare_store.dart';
+import 'package:app/domain/repositories/promotion_repository.dart';
+import 'package:app/domain/repositories/settings_store.dart';
 import 'package:app/domain/repositories/watchlist_store.dart';
+import 'package:app/domain/services/call_service.dart';
 import 'package:app/domain/services/connectivity_service.dart';
 import 'package:app/domain/services/notification_permission_service.dart';
 import 'package:mocktail/mocktail.dart';
@@ -15,6 +19,12 @@ class MockCarRepository extends Mock implements CarRepository;
 class MockCompareStore extends Mock implements CompareStore;
 
 class MockWatchlistStore extends Mock implements WatchlistStore;
+
+class MockPromotionRepository extends Mock implements PromotionRepository;
+
+class MockSettingsStore extends Mock implements SettingsStore;
+
+class MockCallService extends Mock implements CallService;
 
 class MockPermission extends Mock implements NotificationPermissionService;
 
@@ -28,6 +38,9 @@ class AppFakes {
     this.watchlistStore,
     this.permission,
     this.connectivity,
+    this.promotions,
+    this.settingsStore,
+    this.calls,
   );
 
   final MockCarRepository repo;
@@ -35,10 +48,14 @@ class AppFakes {
   final MockWatchlistStore watchlistStore;
   final MockPermission permission;
   final MockConnectivity connectivity;
+  final MockPromotionRepository promotions;
+  final MockSettingsStore settingsStore;
+  final MockCallService calls;
 }
 
 void registerFallbacks() {
   registerFallbackValue(const SearchFilter());
+  registerFallbackValue(const AppSettings());
   registerFallbackValue(<Car>[]);
   registerFallbackValue(<WatchlistEntry>[]);
 }
@@ -69,18 +86,31 @@ AppFakes registerFakes() {
     () => connectivity.onlineChanges,
   ).thenAnswer((_) => const Stream.empty());
 
+  final promotions = MockPromotionRepository();
+  when(promotions.list).thenAnswer((_) async => []);
+  final settingsStore = MockSettingsStore();
+  when(() => settingsStore.write(any())).thenAnswer((_) async {});
+  final calls = MockCallService();
+  when(() => calls.call(any())).thenAnswer((_) async => true);
+
   getIt
     ..registerSingleton<CarRepository>(repo)
     ..registerSingleton<CompareStore>(compareStore)
     ..registerSingleton<WatchlistStore>(watchlistStore)
     ..registerSingleton<NotificationPermissionService>(permission)
-    ..registerSingleton<ConnectivityService>(connectivity);
+    ..registerSingleton<ConnectivityService>(connectivity)
+    ..registerSingleton<PromotionRepository>(promotions)
+    ..registerSingleton<SettingsStore>(settingsStore)
+    ..registerSingleton<CallService>(calls);
   return AppFakes(
     repo,
     compareStore,
     watchlistStore,
     permission,
     connectivity,
+    promotions,
+    settingsStore,
+    calls,
   );
 }
 

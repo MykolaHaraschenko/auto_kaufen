@@ -2,6 +2,8 @@ package car
 
 import (
 	"context"
+	"strings"
+	"unicode/utf8"
 )
 
 // Store is what the service needs from the database. *Repository
@@ -10,6 +12,8 @@ type Store interface {
 	Search(ctx context.Context, f Filter, page, pageSize int) ([]Car, bool, error)
 	Count(ctx context.Context, f Filter) (int, error)
 	Get(ctx context.Context, id string) (Car, error)
+	Equipment(ctx context.Context, carID string) ([]Equipment, error)
+	CreateInquiry(ctx context.Context, carID, message string) error
 	Exists(ctx context.Context, id string) (bool, error)
 	PriceHistory(ctx context.Context, id string) ([]PricePoint, error)
 	Makes(ctx context.Context) ([]string, error)
@@ -48,9 +52,36 @@ func (s *Service) Count(ctx context.Context, f Filter) (int, error) {
 	return s.store.Count(ctx, f)
 }
 
-// Get returns one car or ErrNotFound.
-func (s *Service) Get(ctx context.Context, id string) (Car, error) {
-	return s.store.Get(ctx, id)
+// Get returns one car with its equipment, or ErrNotFound.
+func (s *Service) Get(ctx context.Context, id string) (Details, error) {
+	c, err := s.store.Get(ctx, id)
+	if err != nil {
+		return Details{}, err
+	}
+	items, err := s.store.Equipment(ctx, id)
+	if err != nil {
+		return Details{}, err
+	}
+	if items == nil {
+		items = []Equipment{}
+	}
+	return Details{Car: c, Equipment: items}, nil
+}
+
+// CreateInquiry stores a message to the seller of an available car.
+func (s *Service) CreateInquiry(ctx context.Context, carID, message string) error {
+	message = strings.TrimSpace(message)
+	if n := utf8.RuneCountInString(message); n == 0 || n > MaxMessageLength {
+		return ErrInvalidMessage
+	}
+	c, err := s.store.Get(ctx, carID)
+	if err != nil {
+		return err
+	}
+	if c.IsSold {
+		return ErrSold
+	}
+	return s.store.CreateInquiry(ctx, carID, message)
 }
 
 // PriceHistory returns the history of an existing car, or ErrNotFound.

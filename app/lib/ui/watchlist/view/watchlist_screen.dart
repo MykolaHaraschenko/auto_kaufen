@@ -1,6 +1,8 @@
 import 'package:app/l10n/l10n.dart';
 import 'package:app/routing/routes.dart';
+import 'package:app/ui/core/widgets/screen_header.dart';
 import 'package:app/ui/core/widgets/state_views.dart';
+import 'package:app/ui/settings/bloc/settings_cubit.dart';
 import 'package:app/ui/watchlist/bloc/watchlist_cubit.dart';
 import 'package:app/ui/watchlist/widgets/watchlist_tile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,23 +19,10 @@ class WatchlistScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final state = context.watch<WatchlistCubit>().state;
     final count = state.items.length;
+    final pushOn = state.permissionGranted &&
+        context.select<SettingsCubit, bool>((c) => c.state.pushEnabled);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.navWatchlist),
-            if (count > 0)
-              Text(
-                l10n.watchlistCount(count),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-          ],
-        ),
-      ),
       // A failed refresh with alerts on screen: keep them, show a SnackBar.
       body: BlocListener<WatchlistCubit, WatchlistState>(
         listenWhen: (prev, curr) =>
@@ -43,12 +32,25 @@ class WatchlistScreen extends StatelessWidget {
         listener: (context, _) => ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(l10n.connectionFailed)),
         ),
-        child: Column(
-          children: [
-            if (!state.permissionGranted && state.entries.isNotEmpty)
-              const _PermissionBanner(),
-            const Expanded(child: _Body()),
-          ],
+        child: SafeArea(
+          child: Column(
+            children: [
+              ScreenHeader(
+                title: l10n.navWatchlist,
+                trailing: count == 0
+                    ? null
+                    : Text(
+                        l10n.watchlistCount(count),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+              ),
+              if (!pushOn && state.entries.isNotEmpty)
+                const _PermissionBanner(),
+              const Expanded(child: _Body()),
+            ],
+          ),
         ),
       ),
     );
@@ -70,9 +72,9 @@ class _Body extends StatelessWidget {
         onRefresh: cubit.load,
         child: ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           itemCount: items.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 12),
+          separatorBuilder: (_, _) => const SizedBox(height: 8),
           itemBuilder: (context, i) => WatchlistTile(
             key: ValueKey(items[i].car.id),
             item: items[i],
@@ -83,9 +85,9 @@ class _Body extends StatelessWidget {
 
     return switch (state.status) {
       WatchlistStatus.initial || WatchlistStatus.loading => ListView.separated(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           itemCount: 3,
-          separatorBuilder: (_, _) => const SizedBox(height: 12),
+          separatorBuilder: (_, _) => const SizedBox(height: 8),
           itemBuilder: (_, _) => const WatchlistTileSkeleton(),
         ),
       WatchlistStatus.failure => StateView(
@@ -137,8 +139,7 @@ class _PermissionBanner extends StatelessWidget {
               ],
             ),
             TextButton(
-              onPressed: () =>
-                  context.read<WatchlistCubit>().openNotificationSettings(),
+              onPressed: () => context.go(Routes.settings),
               child: Text(l10n.openSettings),
             ),
           ],

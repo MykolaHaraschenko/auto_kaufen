@@ -18,9 +18,10 @@ class WatchlistCubit extends Cubit<WatchlistState> {
     this._repository,
     this._store,
     this._permission, {
+    int minSavingEur = 0,
     DateTime Function()? now,
   })  : _now = now ?? DateTime.now,
-        super(const WatchlistState());
+        super(WatchlistState(minSavingEur: minSavingEur));
 
   final CarRepository _repository;
   final WatchlistStore _store;
@@ -84,12 +85,23 @@ class WatchlistCubit extends Cubit<WatchlistState> {
     }
   }
 
-  /// «Einstellungen öffnen» in the banner.
-  Future<void> openNotificationSettings() async {
-    await _permission.openSettings();
-    final granted = await _permission.isGranted();
-    if (!isClosed) emit(state.copyWith(permissionGranted: granted));
+  /// Push switch in the settings: asks for the permission. Once the
+  /// system refuses to ask again, only its own settings page helps.
+  Future<void> enableNotifications() async {
+    try {
+      var granted = await _permission.request();
+      if (!granted) {
+        await _permission.openSettings();
+        granted = await _permission.isGranted();
+      }
+      if (!isClosed) emit(state.copyWith(permissionGranted: granted));
+    } on Object {
+      // The switch simply stays off.
+    }
   }
+
+  /// «Mindest-Ersparnis» was changed in the settings.
+  void minSavingChanged(int eur) => emit(state.copyWith(minSavingEur: eur));
 
   /// Returns `false` if the alert could not be saved.
   Future<bool> subscribe(Car car) async {

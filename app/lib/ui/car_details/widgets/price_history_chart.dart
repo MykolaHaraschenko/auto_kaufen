@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:app/domain/models/price_point.dart';
 import 'package:app/l10n/l10n.dart';
+import 'package:app/ui/core/theme/price_colors.dart';
 import 'package:app/utils/formatters.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,7 +38,7 @@ class PriceHistoryChart extends StatelessWidget {
       color: scheme.onSurfaceVariant,
     );
 
-    return Column(
+    final content = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
@@ -83,8 +84,9 @@ class PriceHistoryChart extends StatelessWidget {
                   drawVerticalLine: false,
                   horizontalInterval: yInterval,
                   getDrawingHorizontalLine: (_) => FlLine(
-                    color: scheme.outlineVariant.withValues(alpha: 0.5),
+                    color: scheme.outlineVariant,
                     strokeWidth: 1,
+                    dashArray: [4, 4],
                   ),
                 ),
                 borderData: FlBorderData(show: false),
@@ -94,7 +96,8 @@ class PriceHistoryChart extends StatelessWidget {
                   leftTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
-                      reservedSize: 64,
+                      // «26.880 €» on one line at any text size.
+                      reservedSize: MediaQuery.textScalerOf(context).scale(66),
                       interval: yInterval,
                       getTitlesWidget: (value, meta) {
                         if (value == meta.min || value == meta.max) {
@@ -105,6 +108,8 @@ class PriceHistoryChart extends StatelessWidget {
                           child: Text(
                             Formatters.price(value.round()),
                             style: labelStyle,
+                            maxLines: 1,
+                            softWrap: false,
                           ),
                         );
                       },
@@ -117,10 +122,13 @@ class PriceHistoryChart extends StatelessWidget {
                       interval: spanDays.toDouble(),
                       getTitlesWidget: (value, meta) => SideTitleWidget(
                         meta: meta,
+                        // Keeps «Heute» inside the card.
+                        fitInside: SideTitleFitInsideData.fromTitleMeta(
+                          meta,
+                          distanceFromEdge: 0,
+                        ),
                         child: Text(
-                          value == 0
-                              ? Formatters.dayMonth(first)
-                              : l10n.today,
+                          value == 0 ? Formatters.dayMonth(first) : l10n.today,
                           style: labelStyle,
                         ),
                       ),
@@ -137,9 +145,7 @@ class PriceHistoryChart extends StatelessWidget {
                         LineTooltipItem(
                           l10n.chartTooltip(
                             Formatters.dayMonth(
-                              first.add(
-                                Duration(hours: (s.x * 24).round()),
-                              ),
+                              first.add(Duration(hours: (s.x * 24).round())),
                             ),
                             Formatters.price(s.y.round()),
                           ),
@@ -153,12 +159,17 @@ class PriceHistoryChart extends StatelessWidget {
                 lineBarsData: [
                   LineChartBarData(
                     isStepLineChart: true,
-                    color: scheme.primary,
+                    color: scheme.onSurface,
                     barWidth: 2.5,
-                    dotData: const FlDotData(show: false),
-                    belowBarData: BarAreaData(
-                      show: true,
-                      color: scheme.primary.withValues(alpha: 0.08),
+                    // Only today's price has a dot.
+                    dotData: FlDotData(
+                      checkToShowDot: (spot, bar) => spot == bar.spots.last,
+                      getDotPainter: (_, _, _, _) => FlDotCirclePainter(
+                        radius: 5,
+                        color: context.priceColors.drop,
+                        strokeWidth: 2,
+                        strokeColor: scheme.surfaceContainerLowest,
+                      ),
                     ),
                     spots: [
                       for (final p in history)
@@ -171,6 +182,9 @@ class PriceHistoryChart extends StatelessWidget {
           ),
         ),
       ],
+    );
+    return Card(
+      child: Padding(padding: const EdgeInsets.all(16), child: content),
     );
   }
 }

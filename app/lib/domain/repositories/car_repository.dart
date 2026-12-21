@@ -23,6 +23,9 @@ abstract interface class CarRepository {
   /// Daily prices, oldest first, ending with the current price.
   Future<List<PricePoint>> priceHistory(String id);
 
+  /// Message to the seller («Auto anfragen»). Fails for a sold car.
+  Future<void> sendInquiry(String id, String message);
+
   /// All makes, sorted – for the «Marke» filter.
   Future<List<String>> makes();
 

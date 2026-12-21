@@ -384,4 +384,185 @@ class AppLocalizationsDe extends AppLocalizations {
   String selectedCount(int count) {
     return '$count ausgewählt';
   }
+
+  @override
+  String get navSettings => 'Einstellungen';
+
+  @override
+  String get welcomeSkip => 'Überspringen';
+
+  @override
+  String get welcomeTitle => 'Dein nächstes Auto. Ohne Preis-Überraschungen.';
+
+  @override
+  String get welcomeText =>
+      'Finde Gebrauchtwagen in Deutschland bis 30.000 €, behalte Preisänderungen im Blick und vergleiche Favoriten direkt.';
+
+  @override
+  String get welcomeSearchTitle => 'Gezielt suchen';
+
+  @override
+  String get welcomeSearchText =>
+      'Preis, Kilometerstand und Baujahr sofort auf jeder Karte – mit präzisen Filtern.';
+
+  @override
+  String get welcomeAlertsTitle => 'Preisalarme erhalten';
+
+  @override
+  String get welcomeAlertsText =>
+      'Wir benachrichtigen dich sofort, sobald der Preis sinkt oder das Fahrzeug verkauft ist.';
+
+  @override
+  String get welcomeCompareTitle => 'Direkt vergleichen';
+
+  @override
+  String get welcomeCompareText =>
+      'Bis zu 4 Fahrzeuge nebeneinander mit automatischer Bestwert-Markierung.';
+
+  @override
+  String get welcomeStart => 'Suche starten';
+
+  @override
+  String get welcomeNoAccount => 'Ohne Registrierung direkt nutzbar';
+
+  @override
+  String get promotions => 'Aktionen und Angebote';
+
+  @override
+  String promotionSource(String title) {
+    return 'AutoFinder · $title';
+  }
+
+  @override
+  String promotionShareText(String title, String link) {
+    return '$title auf AutoFinder: $link';
+  }
+
+  @override
+  String get promotionLinkCopied => 'Aktions-Link kopiert';
+
+  @override
+  String get promotionShare => 'Aktion teilen';
+
+  @override
+  String get promotionsEmpty => 'Gerade keine Aktionen';
+
+  @override
+  String get close => 'Schließen';
+
+  @override
+  String get equipmentExpandAll => 'Alle öffnen';
+
+  @override
+  String get equipmentCollapseAll => 'Alle schließen';
+
+  @override
+  String get equipmentComfort => 'Komfort';
+
+  @override
+  String get equipmentMultimedia => 'Multimedia';
+
+  @override
+  String get equipmentSafety => 'Sicherheit';
+
+  @override
+  String get equipmentTransmission => 'Getriebe';
+
+  @override
+  String get equipmentEnvironment => 'Umwelt';
+
+  @override
+  String get equipmentExtras => 'Extras';
+
+  @override
+  String get equipmentOther => 'Weiteres';
+
+  @override
+  String get sellerPrivate => 'Privatanbieter';
+
+  @override
+  String get sellerDealer => 'Händler';
+
+  @override
+  String get call => 'Telefonieren';
+
+  @override
+  String callFailed(String phone) {
+    return 'Anruf nicht möglich. Nummer: $phone';
+  }
+
+  @override
+  String get inquire => 'Auto anfragen';
+
+  @override
+  String get inquiryMessageLabel => 'Nachricht an den Anbieter';
+
+  @override
+  String inquiryTemplate(String title) {
+    return 'Hallo, ist der $title noch verfügbar? Wann wäre eine Besichtigung möglich?';
+  }
+
+  @override
+  String get inquirySend => 'Anfrage senden';
+
+  @override
+  String get inquirySent => 'Anfrage an Anbieter gesendet';
+
+  @override
+  String get settingsNotifications => 'Mitteilungen';
+
+  @override
+  String get settingsPush => 'Preisalarme (Push)';
+
+  @override
+  String get settingsPushHint => 'Bei Preissenkung oder Verkauf';
+
+  @override
+  String get settingsMinSaving => 'Mindest-Ersparnis';
+
+  @override
+  String get settingsMinSavingAll => 'Alle Beträge melden';
+
+  @override
+  String settingsMinSavingFrom(String amount) {
+    return 'Ab $amount melden';
+  }
+
+  @override
+  String get settingsAppearance => 'Sprache';
+
+  @override
+  String get settingsLanguage => 'Sprache & Region';
+
+  @override
+  String get settingsLanguageValue => 'Deutsch (Deutschland · EUR)';
+
+  @override
+  String get settingsData => 'Daten & App';
+
+  @override
+  String get settingsClearCompare => 'Vergleichsliste leeren';
+
+  @override
+  String settingsCompareCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Fahrzeuge lokal gespeichert',
+      one: '1 Fahrzeug lokal gespeichert',
+      zero: 'Keine Fahrzeuge gespeichert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsCompareCleared => 'Vergleichsliste geleert';
+
+  @override
+  String get settingsIntro => 'App-Einführung ansehen';
+
+  @override
+  String settingsAppInfo(String version, String id) {
+    return 'AutoFinder v$version · Geräte-ID $id';
+  }
 }

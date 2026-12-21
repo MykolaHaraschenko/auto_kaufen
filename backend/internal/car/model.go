@@ -4,11 +4,21 @@ package car
 
 import (
 	"errors"
+	"fmt"
 	"time"
 )
 
-// ErrNotFound is returned when a car id does not exist.
-var ErrNotFound = errors.New("car not found")
+var (
+	// ErrNotFound is returned when a car id does not exist.
+	ErrNotFound = errors.New("car not found")
+	// ErrSold is returned for an inquiry about a sold car.
+	ErrSold = errors.New("car is sold")
+	// ErrInvalidMessage is returned for an empty or too long inquiry.
+	ErrInvalidMessage = fmt.Errorf("message must have 1 to %d characters", MaxMessageLength)
+)
+
+// MaxMessageLength of an inquiry, in characters.
+const MaxMessageLength = 2000
 
 // Car is one listing exactly as the app expects it (snake_case JSON).
 type Car struct {
@@ -31,6 +41,23 @@ type Car struct {
 	ListedAt              time.Time `json:"listed_at"`
 	ConsumptionL100KM     *float64  `json:"consumption_l100km"`
 	DistanceKM            *int      `json:"distance_km"`
+	SellerType            string    `json:"seller_type"` // private | dealer
+	SellerPhone           string    `json:"seller_phone"`
+}
+
+// Details is a car with everything only the details page needs. Search
+// results leave the equipment out: up to 111 entries per car.
+type Details struct {
+	Car
+	Equipment []Equipment `json:"equipment"`
+}
+
+// Equipment is one entry of «Ausstattung & Details».
+type Equipment struct {
+	ID       string `json:"id"`
+	Category string `json:"category"`
+	Group    string `json:"group"` // sub-heading, may be empty
+	Name     string `json:"name"`
 }
 
 // PricePoint is the price of a car on one day.

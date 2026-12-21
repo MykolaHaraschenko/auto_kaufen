@@ -66,7 +66,7 @@ class PhotoIconButton extends StatelessWidget {
         style: IconButton.styleFrom(
           backgroundColor: selected
               ? scheme.primaryContainer
-              : scheme.surface.withValues(alpha: 0.85),
+              : scheme.surfaceContainerLowest.withValues(alpha: 0.95),
           foregroundColor:
               selected ? scheme.onPrimaryContainer : scheme.onSurface,
         ),

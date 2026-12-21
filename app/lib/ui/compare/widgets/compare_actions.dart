@@ -29,8 +29,10 @@ void toggleCompare(BuildContext context, Car car) {
 
   final router = GoRouter.of(context);
   final text = switch (cubit.add(car)) {
-    CompareAdded(:final count) =>
-      l10n.compareAdded(count, CompareCubit.maxCars),
+    CompareAdded(:final count) => l10n.compareAdded(
+      count,
+      CompareCubit.maxCars,
+    ),
     CompareAlreadyAdded() => l10n.compareAlreadyAdded,
     CompareLimitReached() => l10n.compareLimitReached(CompareCubit.maxCars),
   };

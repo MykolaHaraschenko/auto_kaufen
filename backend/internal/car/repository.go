@@ -65,6 +65,50 @@ func (r *Repository) Get(ctx context.Context, id string) (Car, error) {
 	return c, nil
 }
 
+// ByIDs returns the cars that exist, keyed by id.
+func (r *Repository) ByIDs(ctx context.Context, ids []string) (map[string]Car, error) {
+	rows, err := r.pool.Query(ctx, "SELECT "+carColumns+" FROM cars c"+
+		prevPriceJoin+" WHERE c.id = ANY($1)", ids)
+	if err != nil {
+		return nil, fmt.Errorf("cars by id: %w", err)
+	}
+	cars, err := pgx.CollectRows(rows, scanCar)
+	if err != nil {
+		return nil, fmt.Errorf("scan cars by id: %w", err)
+	}
+	byID := make(map[string]Car, len(cars))
+	for _, c := range cars {
+		byID[c.ID] = c
+	}
+	return byID, nil
+}
+
+// Equipment returns what the car is equipped with, in display order.
+func (r *Repository) Equipment(ctx context.Context, carID string) ([]Equipment, error) {
+	rows, err := r.pool.Query(ctx, `
+		SELECT e.id, e.category, e.group_name, e.name
+		FROM car_equipment ce JOIN equipment e ON e.id = ce.equipment_id
+		WHERE ce.car_id = $1 ORDER BY e.position`, carID)
+	if err != nil {
+		return nil, fmt.Errorf("equipment: %w", err)
+	}
+	items, err := pgx.CollectRows(rows, pgx.RowToStructByPos[Equipment])
+	if err != nil {
+		return nil, fmt.Errorf("scan equipment: %w", err)
+	}
+	return items, nil
+}
+
+// CreateInquiry stores a message about a car.
+func (r *Repository) CreateInquiry(ctx context.Context, carID, message string) error {
+	_, err := r.pool.Exec(ctx,
+		"INSERT INTO inquiries (car_id, message) VALUES ($1, $2)", carID, message)
+	if err != nil {
+		return fmt.Errorf("create inquiry: %w", err)
+	}
+	return nil
+}
+
 // Exists reports whether a car with the id exists.
 func (r *Repository) Exists(ctx context.Context, id string) (bool, error) {
 	var ok bool
@@ -127,7 +171,8 @@ func scanCar(row pgx.CollectableRow) (Car, error) {
 		&c.ID, &c.Make, &c.Model, &c.Variant, &c.PriceEUR, &c.PreviousPriceEUR,
 		&c.FirstRegistrationYear, &c.MileageKM, &c.Fuel, &c.Transmission,
 		&c.PowerPS, &c.Color, &c.City, &c.ImageURLs, &c.Description, &c.IsSold,
-		&c.ListedAt, &c.ConsumptionL100KM, &c.DistanceKM,
+		&c.ListedAt, &c.ConsumptionL100KM, &c.DistanceKM, &c.SellerType,
+		&c.SellerPhone,
 	)
 	if c.ImageURLs == nil {
 		c.ImageURLs = []string{}

@@ -26,6 +26,15 @@ final class ApiClient {
     }
   }
 
+  /// POST [body] as JSON; the answer has no content. Throws [AppException].
+  Future<void> post(String path, {required Map<String, dynamic> body}) async {
+    try {
+      await _dio.post<void>(path, data: body);
+    } on DioException catch (e) {
+      throw _map(e);
+    }
+  }
+
   AppException _map(DioException e) => switch (e.type) {
         DioExceptionType.connectionTimeout ||
         DioExceptionType.receiveTimeout ||

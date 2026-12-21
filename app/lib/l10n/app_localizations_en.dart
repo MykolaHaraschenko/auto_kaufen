@@ -384,4 +384,185 @@ class AppLocalizationsEn extends AppLocalizations {
   String selectedCount(int count) {
     return '$count selected';
   }
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get welcomeSkip => 'Skip';
+
+  @override
+  String get welcomeTitle => 'Your next car. No price surprises.';
+
+  @override
+  String get welcomeText =>
+      'Find used cars in Germany up to €30,000, keep an eye on price changes and compare your favourites side by side.';
+
+  @override
+  String get welcomeSearchTitle => 'Search precisely';
+
+  @override
+  String get welcomeSearchText =>
+      'Price, mileage and year right on every card – with precise filters.';
+
+  @override
+  String get welcomeAlertsTitle => 'Get price alerts';
+
+  @override
+  String get welcomeAlertsText =>
+      'We\'ll notify you as soon as the price drops or the vehicle is sold.';
+
+  @override
+  String get welcomeCompareTitle => 'Compare directly';
+
+  @override
+  String get welcomeCompareText =>
+      'Up to 4 vehicles side by side with the best values highlighted.';
+
+  @override
+  String get welcomeStart => 'Start searching';
+
+  @override
+  String get welcomeNoAccount => 'No registration needed';
+
+  @override
+  String get promotions => 'Deals and offers';
+
+  @override
+  String promotionSource(String title) {
+    return 'AutoFinder · $title';
+  }
+
+  @override
+  String promotionShareText(String title, String link) {
+    return '$title on AutoFinder: $link';
+  }
+
+  @override
+  String get promotionLinkCopied => 'Offer link copied';
+
+  @override
+  String get promotionShare => 'Share offer';
+
+  @override
+  String get promotionsEmpty => 'No offers right now';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get equipmentExpandAll => 'Open all';
+
+  @override
+  String get equipmentCollapseAll => 'Close all';
+
+  @override
+  String get equipmentComfort => 'Comfort';
+
+  @override
+  String get equipmentMultimedia => 'Multimedia';
+
+  @override
+  String get equipmentSafety => 'Safety';
+
+  @override
+  String get equipmentTransmission => 'Transmission';
+
+  @override
+  String get equipmentEnvironment => 'Environment';
+
+  @override
+  String get equipmentExtras => 'Extras';
+
+  @override
+  String get equipmentOther => 'Other';
+
+  @override
+  String get sellerPrivate => 'Private seller';
+
+  @override
+  String get sellerDealer => 'Dealer';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String callFailed(String phone) {
+    return 'Can\'t make a call. Number: $phone';
+  }
+
+  @override
+  String get inquire => 'Send inquiry';
+
+  @override
+  String get inquiryMessageLabel => 'Message to the seller';
+
+  @override
+  String inquiryTemplate(String title) {
+    return 'Hello, is the $title still available? When could I come and see it?';
+  }
+
+  @override
+  String get inquirySend => 'Send';
+
+  @override
+  String get inquirySent => 'Inquiry sent to the seller';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsPush => 'Price alerts (push)';
+
+  @override
+  String get settingsPushHint => 'When the price drops or the car is sold';
+
+  @override
+  String get settingsMinSaving => 'Minimum saving';
+
+  @override
+  String get settingsMinSavingAll => 'Report every amount';
+
+  @override
+  String settingsMinSavingFrom(String amount) {
+    return 'Report from $amount';
+  }
+
+  @override
+  String get settingsAppearance => 'Language';
+
+  @override
+  String get settingsLanguage => 'Language & region';
+
+  @override
+  String get settingsLanguageValue => 'English (Germany · EUR)';
+
+  @override
+  String get settingsData => 'Data & app';
+
+  @override
+  String get settingsClearCompare => 'Clear comparison list';
+
+  @override
+  String settingsCompareCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vehicles saved locally',
+      one: '1 vehicle saved locally',
+      zero: 'No vehicles saved',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsCompareCleared => 'Comparison list cleared';
+
+  @override
+  String get settingsIntro => 'View app introduction';
+
+  @override
+  String settingsAppInfo(String version, String id) {
+    return 'AutoFinder v$version · Device ID $id';
+  }
 }

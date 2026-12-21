@@ -1,6 +1,9 @@
 import 'package:app/data/models/car_dto.dart';
+import 'package:app/data/models/equipment_dto.dart';
 import 'package:app/domain/models/car.dart';
+import 'package:app/domain/models/equipment.dart';
 import 'package:app/domain/models/fuel.dart';
+import 'package:app/domain/models/seller_type.dart';
 import 'package:app/domain/models/transmission.dart';
 import 'package:app/utils/app_exception.dart';
 
@@ -27,6 +30,20 @@ extension CarDtoMapper on CarDto {
         description: description,
         isSold: isSold,
         listedAt: listedAt,
+        sellerType:
+            sellerType == 'private' ? SellerType.private : SellerType.dealer,
+        sellerPhone: sellerPhone,
+        equipment: [
+          for (final e in equipment)
+            Equipment(
+              id: e.id,
+              // A category the app does not know yet goes to «Weiteres».
+              category: EquipmentCategory.values.asNameMap()[e.category] ??
+                  EquipmentCategory.other,
+              group: e.group,
+              name: e.name,
+            ),
+        ],
       );
 
   static Fuel _fuelFromApi(String v) => switch (v) {
@@ -66,5 +83,16 @@ extension CarToDto on Car {
         description: description,
         isSold: isSold,
         listedAt: listedAt,
+        sellerType: sellerType.name,
+        sellerPhone: sellerPhone,
+        equipment: [
+          for (final e in equipment)
+            EquipmentDto(
+              id: e.id,
+              category: e.category.name,
+              group: e.group,
+              name: e.name,
+            ),
+        ],
       );
 }

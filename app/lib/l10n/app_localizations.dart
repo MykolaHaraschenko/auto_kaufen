@@ -712,6 +712,318 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'{count} ausgewählt'**
   String selectedCount(int count);
+
+  /// No description provided for @navSettings.
+  ///
+  /// In de, this message translates to:
+  /// **'Einstellungen'**
+  String get navSettings;
+
+  /// No description provided for @welcomeSkip.
+  ///
+  /// In de, this message translates to:
+  /// **'Überspringen'**
+  String get welcomeSkip;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein nächstes Auto. Ohne Preis-Überraschungen.'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeText.
+  ///
+  /// In de, this message translates to:
+  /// **'Finde Gebrauchtwagen in Deutschland bis 30.000 €, behalte Preisänderungen im Blick und vergleiche Favoriten direkt.'**
+  String get welcomeText;
+
+  /// No description provided for @welcomeSearchTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gezielt suchen'**
+  String get welcomeSearchTitle;
+
+  /// No description provided for @welcomeSearchText.
+  ///
+  /// In de, this message translates to:
+  /// **'Preis, Kilometerstand und Baujahr sofort auf jeder Karte – mit präzisen Filtern.'**
+  String get welcomeSearchText;
+
+  /// No description provided for @welcomeAlertsTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Preisalarme erhalten'**
+  String get welcomeAlertsTitle;
+
+  /// No description provided for @welcomeAlertsText.
+  ///
+  /// In de, this message translates to:
+  /// **'Wir benachrichtigen dich sofort, sobald der Preis sinkt oder das Fahrzeug verkauft ist.'**
+  String get welcomeAlertsText;
+
+  /// No description provided for @welcomeCompareTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Direkt vergleichen'**
+  String get welcomeCompareTitle;
+
+  /// No description provided for @welcomeCompareText.
+  ///
+  /// In de, this message translates to:
+  /// **'Bis zu 4 Fahrzeuge nebeneinander mit automatischer Bestwert-Markierung.'**
+  String get welcomeCompareText;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In de, this message translates to:
+  /// **'Suche starten'**
+  String get welcomeStart;
+
+  /// No description provided for @welcomeNoAccount.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Registrierung direkt nutzbar'**
+  String get welcomeNoAccount;
+
+  /// No description provided for @promotions.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktionen und Angebote'**
+  String get promotions;
+
+  /// No description provided for @promotionSource.
+  ///
+  /// In de, this message translates to:
+  /// **'AutoFinder · {title}'**
+  String promotionSource(String title);
+
+  /// No description provided for @promotionShareText.
+  ///
+  /// In de, this message translates to:
+  /// **'{title} auf AutoFinder: {link}'**
+  String promotionShareText(String title, String link);
+
+  /// No description provided for @promotionLinkCopied.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktions-Link kopiert'**
+  String get promotionLinkCopied;
+
+  /// No description provided for @promotionShare.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktion teilen'**
+  String get promotionShare;
+
+  /// No description provided for @promotionsEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerade keine Aktionen'**
+  String get promotionsEmpty;
+
+  /// No description provided for @close.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get close;
+
+  /// No description provided for @equipmentExpandAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle öffnen'**
+  String get equipmentExpandAll;
+
+  /// No description provided for @equipmentCollapseAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle schließen'**
+  String get equipmentCollapseAll;
+
+  /// No description provided for @equipmentComfort.
+  ///
+  /// In de, this message translates to:
+  /// **'Komfort'**
+  String get equipmentComfort;
+
+  /// No description provided for @equipmentMultimedia.
+  ///
+  /// In de, this message translates to:
+  /// **'Multimedia'**
+  String get equipmentMultimedia;
+
+  /// No description provided for @equipmentSafety.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherheit'**
+  String get equipmentSafety;
+
+  /// No description provided for @equipmentTransmission.
+  ///
+  /// In de, this message translates to:
+  /// **'Getriebe'**
+  String get equipmentTransmission;
+
+  /// No description provided for @equipmentEnvironment.
+  ///
+  /// In de, this message translates to:
+  /// **'Umwelt'**
+  String get equipmentEnvironment;
+
+  /// No description provided for @equipmentExtras.
+  ///
+  /// In de, this message translates to:
+  /// **'Extras'**
+  String get equipmentExtras;
+
+  /// No description provided for @equipmentOther.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiteres'**
+  String get equipmentOther;
+
+  /// No description provided for @sellerPrivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Privatanbieter'**
+  String get sellerPrivate;
+
+  /// No description provided for @sellerDealer.
+  ///
+  /// In de, this message translates to:
+  /// **'Händler'**
+  String get sellerDealer;
+
+  /// No description provided for @call.
+  ///
+  /// In de, this message translates to:
+  /// **'Telefonieren'**
+  String get call;
+
+  /// No description provided for @callFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Anruf nicht möglich. Nummer: {phone}'**
+  String callFailed(String phone);
+
+  /// No description provided for @inquire.
+  ///
+  /// In de, this message translates to:
+  /// **'Auto anfragen'**
+  String get inquire;
+
+  /// No description provided for @inquiryMessageLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachricht an den Anbieter'**
+  String get inquiryMessageLabel;
+
+  /// No description provided for @inquiryTemplate.
+  ///
+  /// In de, this message translates to:
+  /// **'Hallo, ist der {title} noch verfügbar? Wann wäre eine Besichtigung möglich?'**
+  String inquiryTemplate(String title);
+
+  /// No description provided for @inquirySend.
+  ///
+  /// In de, this message translates to:
+  /// **'Anfrage senden'**
+  String get inquirySend;
+
+  /// No description provided for @inquirySent.
+  ///
+  /// In de, this message translates to:
+  /// **'Anfrage an Anbieter gesendet'**
+  String get inquirySent;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In de, this message translates to:
+  /// **'Mitteilungen'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsPush.
+  ///
+  /// In de, this message translates to:
+  /// **'Preisalarme (Push)'**
+  String get settingsPush;
+
+  /// No description provided for @settingsPushHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Bei Preissenkung oder Verkauf'**
+  String get settingsPushHint;
+
+  /// No description provided for @settingsMinSaving.
+  ///
+  /// In de, this message translates to:
+  /// **'Mindest-Ersparnis'**
+  String get settingsMinSaving;
+
+  /// No description provided for @settingsMinSavingAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Beträge melden'**
+  String get settingsMinSavingAll;
+
+  /// No description provided for @settingsMinSavingFrom.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab {amount} melden'**
+  String settingsMinSavingFrom(String amount);
+
+  /// No description provided for @settingsAppearance.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprache'**
+  String get settingsAppearance;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprache & Region'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageValue.
+  ///
+  /// In de, this message translates to:
+  /// **'Deutsch (Deutschland · EUR)'**
+  String get settingsLanguageValue;
+
+  /// No description provided for @settingsData.
+  ///
+  /// In de, this message translates to:
+  /// **'Daten & App'**
+  String get settingsData;
+
+  /// No description provided for @settingsClearCompare.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleichsliste leeren'**
+  String get settingsClearCompare;
+
+  /// No description provided for @settingsCompareCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{count, plural, =0{Keine Fahrzeuge gespeichert} =1{1 Fahrzeug lokal gespeichert} other{{count} Fahrzeuge lokal gespeichert}}'**
+  String settingsCompareCount(int count);
+
+  /// No description provided for @settingsCompareCleared.
+  ///
+  /// In de, this message translates to:
+  /// **'Vergleichsliste geleert'**
+  String get settingsCompareCleared;
+
+  /// No description provided for @settingsIntro.
+  ///
+  /// In de, this message translates to:
+  /// **'App-Einführung ansehen'**
+  String get settingsIntro;
+
+  /// No description provided for @settingsAppInfo.
+  ///
+  /// In de, this message translates to:
+  /// **'AutoFinder v{version} · Geräte-ID {id}'**
+  String settingsAppInfo(String version, String id);
 }
 
 class _AppLocalizationsDelegate

@@ -10,51 +10,52 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'brand-seed': '#1E4FD8',
-        'light-primary': '#1E4FD8',
+        'brand-seed': '#D90A1E',
+        'light-primary': '#D90A1E',
+        'light-primary-hover': '#A80616',
         'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#DCE1FF',
-        'light-on-primary-container': '#001551',
-        'light-secondary': '#4D5B94',
+        'light-primary-container': '#FDE8EA',
+        'light-on-primary-container': '#7A0410',
+        'light-secondary': '#15181D',
         'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#DCE1FF',
-        'light-on-secondary-container': '#03164D',
-        'light-tertiary': '#7F2700',
+        'light-secondary-container': '#E5E7EB',
+        'light-on-secondary-container': '#15181D',
+        'light-tertiary': '#5B626C',
         'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#FFDBCF',
-        'light-on-tertiary-container': '#380D00',
-        'light-error': '#C62828',
+        'light-tertiary-container': '#F3F4F6',
+        'light-on-tertiary-container': '#15181D',
+        'light-error': '#D90A1E',
         'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#410002',
-        'light-background': '#FAF8FF',
-        'light-on-background': '#1A1B23',
-        'light-surface': '#FAF8FF',
-        'light-surface-dim': '#D9D9E4',
-        'light-surface-bright': '#FAF8FF',
+        'light-error-container': '#FDE8EA',
+        'light-on-error-container': '#7A0410',
+        'light-background': '#F3F4F6',
+        'light-on-background': '#15181D',
+        'light-surface': '#F3F4F6',
+        'light-surface-dim': '#E5E7EB',
+        'light-surface-bright': '#FFFFFF',
         'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F3F2FE',
-        'light-surface-container': '#EDEDF8',
-        'light-surface-container-high': '#E8E7F3',
-        'light-surface-container-highest': '#E2E1ED',
-        'light-on-surface': '#1A1B23',
-        'light-surface-variant': '#E0E1F4',
-        'light-on-surface-variant': '#434655',
-        'light-outline': '#747686',
-        'light-outline-variant': '#C4C5D7',
-        'light-inverse-surface': '#2E3039',
-        'light-inverse-on-surface': '#F0F0FB',
-        'light-inverse-primary': '#B7C4FF',
-        'light-price-drop': '#1B8A4B',
-        'light-on-price-drop': '#0A0A0A',
-        'light-price-drop-container': '#E8F5EE',
-        'light-on-price-drop-container': '#0E4F2A',
-        'light-price-up': '#C62828',
+        'light-surface-container-low': '#F9FAFB',
+        'light-surface-container': '#F3F4F6',
+        'light-surface-container-high': '#E5E7EB',
+        'light-surface-container-highest': '#D1D5DB',
+        'light-on-surface': '#15181D',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#5B626C',
+        'light-outline': '#5B626C',
+        'light-outline-variant': '#E2E5EA',
+        'light-inverse-surface': '#15181D',
+        'light-inverse-on-surface': '#F3F4F6',
+        'light-inverse-primary': '#FF8A93',
+        'light-price-drop': '#0B7A4B',
+        'light-on-price-drop': '#FFFFFF',
+        'light-price-drop-container': '#E6F4EE',
+        'light-on-price-drop-container': '#095C38',
+        'light-price-up': '#D90A1E',
         'light-on-price-up': '#FFFFFF',
-        'light-price-up-container': '#FFDAD6',
-        'light-on-price-up-container': '#410003',
-        'light-best-value': '#E8F5EE',
-        'light-on-best-value': '#0E4F2A',
+        'light-price-up-container': '#FDE8EA',
+        'light-on-price-up-container': '#7A0410',
+        'light-best-value': '#E6F4EE',
+        'light-on-best-value': '#095C38',
         'dark-primary': '#B7C4FF',
         'dark-on-primary': '#002681',
         'dark-primary-container': '#1E4FD8',
@@ -190,6 +191,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">18.990 €</span>
           <span data-design-text-token="label-md" class="inline-flex items-center px-sm py-xs rounded-sm bg-light-price-drop-container text-light-on-price-drop-container font-label text-label-md tabular-nums">↓ 1.200 € seit 12.11.</span>
         </div>
+        <div class="grid grid-cols-2 gap-sm pt-sm">
+          <button id="compare-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleCompare(this)" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-rounded text-[18px] text-light-primary" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-md">Vergleichen</span>
+          </button>
+          <button id="alert-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="document.getElementById(&#39;permission-sheet&#39;).hidden = false" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-xs rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-rounded text-[18px] text-light-primary" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-md">Preisalarm aktivieren</span>
+          </button>
+        </div>
       </section>
 
       <!-- 2x3 Key Specs Grid -->
@@ -238,6 +249,300 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
+      <!-- Expanded Vehicle Equipment & Details (before Preisverlauf) -->
+      <section aria-label="Ausstattung und Details" class="flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ausstattung &amp; Details</h2>
+            <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">111</span>
+          </div>
+          <button type="button" onclick="toggleAllEquipment(this)" class="font-label text-label-md text-light-primary px-sm py-xs rounded-md hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md">Alle öffnen</span>
+          </button>
+        </div>
+
+        <div id="equipment-accordion" class="flex flex-col gap-sm">
+          <!-- Komfort (42) -->
+          <details open class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md">
+            <summary class="flex items-center justify-between gap-sm cursor-pointer list-none">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-rounded text-[20px] text-light-primary" aria-hidden="true">airline_seat_recline_extra</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Komfort</span>
+                <span data-design-text-token="label-sm" class="px-xs py-0 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">42</span>
+              </div>
+              <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Klima &amp; Verglasung</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">3-Zonen Klimaautomatik</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">4x el. Fensterheber</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Ambiente-Beleuchtung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Colorverglasung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Regensensor</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Spiegel</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">autom. abblendender Innenspiegel</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">beheizbare Aussenspiegel</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">el. anklappbare Spiegel</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">el. Spiegel</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Sitze &amp; Innenraum</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">el. Beifahrersitz</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">el. Fahrersitz</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">geteilte Rücksitzbank</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Getränkehalter</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">höhenverst. Beifahrersitz</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">höhenverst. Fahrersitz</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Lendenwirbelstütze</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Massagesitze</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Mittelarmlehne hinten</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Mittelarmlehne vorn</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Sitzbelüftung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Sitzheizung vorn</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">umklappbare Rücksitzbank</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Lenkrad &amp; Cockpit</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Bordcomputer</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Head-Up-Display</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">höhenverst. Lenkrad</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Lederlenkrad</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Lenkradheizung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Multifunktionslenkrad</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Schaltwippen</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Fahren &amp; Parken</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Abstandsregeltempomat</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Anfahrassistent</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Auto Hold</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Notbremsassistent</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Rückfahr-Kamera</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Servolenkung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Tempomat</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Türen &amp; Zugang</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">el. Heckklappe</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Induktionsladen für Smartphones</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Komfortschließung mit FB</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Schlüssellose Zentralverriegelung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Zentralverriegelung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Zentralverriegelung m. FB</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Multimedia (12) -->
+          <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md">
+            <summary class="flex items-center justify-between gap-sm cursor-pointer list-none">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-rounded text-[20px] text-light-primary" aria-hidden="true">music_note</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Multimedia</span>
+                <span data-design-text-token="label-sm" class="px-xs py-0 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">12</span>
+              </div>
+              <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Navigation &amp; Konnektivität</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Android-Auto</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Apple CarPlay</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Bluetoothfunktion</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Navi mit Touchscreen</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Navigation</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">USB-Anschluss</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Audio &amp; Bedienung</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Radio</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Radio DAB</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Radio mit Farbdisplay</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Radio mit Touchscreen</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Sprachsteuerung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Touchscreen</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Sicherheit (34) -->
+          <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md">
+            <summary class="flex items-center justify-between gap-sm cursor-pointer list-none">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-rounded text-[20px] text-light-primary" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Sicherheit</span>
+                <span data-design-text-token="label-sm" class="px-xs py-0 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">34</span>
+              </div>
+              <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Licht &amp; Sicht</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">3te Bremsleuchte</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Adaptives Kurvenlicht</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Blendfreies Fernlicht</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Fernlichtassistent</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">LED Heckleuchten</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">LED-Scheinwerfer</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">LED-Scheinwerfer (Voll-LED)</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">LED-Tagfahrlicht</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Lichtsensor</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Nebelscheinwerfer</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Tagfahrlicht</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Airbags &amp; Kindersicherheit</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">6x Airbag</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Beifahrerairbag abschaltbar</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">ISOFIX Beifahrersitz</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">ISOFIX Kindersitzvorrüstung</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Bremsen &amp; Stabilität</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Antiblockiersystem</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Antischlupfregulierung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Berganfahrhilfe</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Bremsassistent</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">el. Stabilitätsprogramm</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Reifendruckkontrolle</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Traktionskontrolle</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Assistenz &amp; Schutz</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Abstandswarnsystem</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Alarmanlage</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Einparkhilfe vorn + hinten</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Freisprechanlage</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Geschwindigkeit-Begrenzungsanlage</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Müdigkeitserkennung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Notrufassistent</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Selbstlenkende Systeme</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Spurhalte-Assistent</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Totwinkel-Assistent</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Verkehrszeichen-Erkennung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Wegfahrsperre</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Getriebe (2) -->
+          <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md">
+            <summary class="flex items-center justify-between gap-sm cursor-pointer list-none">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-rounded text-[20px] text-light-primary" aria-hidden="true">auto_transmission</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Getriebe</span>
+                <span data-design-text-token="label-sm" class="px-xs py-0 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">2</span>
+              </div>
+              <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-wrap gap-xs">
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Automatikgetriebe</span>
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">DSG-Getriebe</span>
+            </div>
+          </details>
+
+          <!-- Umwelt (3) -->
+          <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md">
+            <summary class="flex items-center justify-between gap-sm cursor-pointer list-none">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-rounded text-[20px] text-light-primary" aria-hidden="true">eco</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Umwelt</span>
+                <span data-design-text-token="label-sm" class="px-xs py-0 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">3</span>
+              </div>
+              <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-wrap gap-xs">
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">E10-geeignet</span>
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">grüne Feinstaubplakette</span>
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Start-Stop Automatik</span>
+            </div>
+          </details>
+
+          <!-- Extras (13) -->
+          <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md">
+            <summary class="flex items-center justify-between gap-sm cursor-pointer list-none">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-rounded text-[20px] text-light-primary" aria-hidden="true">add_circle_outline</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Extras</span>
+                <span data-design-text-token="label-sm" class="px-xs py-0 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">13</span>
+              </div>
+              <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-col gap-md">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Außen &amp; Anhänger</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Alufelgen</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Anhängerkupplung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Anhängerkupplung schwenkbar</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Coming/Leaving Home Funktion</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Dachreling</span>
+                </div>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Innenraum &amp; Laderaum</span>
+                <div class="flex flex-wrap gap-xs">
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Außentemperaturanzeige</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Befestigungsösen im Laderaum</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Drehzahlmesser</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Fahrerinformationssystem</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Laderaumabdeckung</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Leder Alcantara</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Seitenrollos</span>
+                  <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Verzurrösen</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Weiteres (5) -->
+          <details class="group rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md">
+            <summary class="flex items-center justify-between gap-sm cursor-pointer list-none">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-rounded text-[20px] text-light-primary" aria-hidden="true">list_alt</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Weiteres</span>
+                <span data-design-text-token="label-sm" class="px-xs py-0 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-sm tabular-nums">5</span>
+              </div>
+              <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="pt-md flex flex-wrap gap-xs">
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">5-Sitzer</span>
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">el. Parkbremse</span>
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Heckscheibenheizung</span>
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Heckscheibenwischer</span>
+              <span data-design-text-token="body-sm" class="inline-flex items-center px-sm py-xs rounded-md bg-light-surface-container-low border border-light-outline-variant/60 font-body text-body-sm text-light-on-surface">Kopfstützen hinten</span>
+            </div>
+          </details>
+        </div>
+      </section>
+
       <!-- Preisverlauf (Price History Chart) -->
       <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-md flex flex-col gap-md">
         <div class="flex items-center justify-between">
@@ -246,13 +551,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="w-full">
           <svg viewBox="0 0 320 110" class="w-full h-28 overflow-visible" role="img" aria-label="Preisverlauf von 20.190 € auf 18.990 €">
-            <line x1="0" y1="20" x2="320" y2="20" stroke="#E2E1ED" stroke-dasharray="4 4" stroke-width="1"></line>
-            <line x1="0" y1="55" x2="320" y2="55" stroke="#E2E1ED" stroke-dasharray="4 4" stroke-width="1"></line>
-            <line x1="0" y1="90" x2="320" y2="90" stroke="#E2E1ED" stroke-dasharray="4 4" stroke-width="1"></line>
-            <path d="M 10 22 L 95 22 L 155 46 L 230 46 L 310 86" fill="none" stroke="#1E4FD8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-            <circle cx="10" cy="22" r="4" fill="#1E4FD8"></circle>
-            <circle cx="155" cy="46" r="4" fill="#1E4FD8"></circle>
-            <circle cx="310" cy="86" r="5" fill="#1B8A4B" stroke="#FFFFFF" stroke-width="2"></circle>
+            <line x1="0" y1="20" x2="320" y2="20" stroke="#E2E5EA" stroke-dasharray="4 4" stroke-width="1"></line>
+            <line x1="0" y1="55" x2="320" y2="55" stroke="#E2E5EA" stroke-dasharray="4 4" stroke-width="1"></line>
+            <line x1="0" y1="90" x2="320" y2="90" stroke="#E2E5EA" stroke-dasharray="4 4" stroke-width="1"></line>
+            <path d="M 10 22 L 95 22 L 155 46 L 230 46 L 310 86" fill="none" stroke="#15181D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="10" cy="22" r="4" fill="#15181D"></circle>
+            <circle cx="155" cy="46" r="4" fill="#15181D"></circle>
+            <circle cx="310" cy="86" r="5" fill="#0B7A4B" stroke="#FFFFFF" stroke-width="2"></circle>
           </svg>
           <div class="flex items-center justify-between pt-xs text-light-on-surface-variant">
             <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">20.10. · 20.190 €</span>
@@ -273,18 +578,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             Scheckheftgepflegter VW Golf VII aus erster Hand, unfallfrei, HU/AU neu bis 06/2027. Nichtraucherfahrzeug mit Winterreifen auf Alufelgen.
           </p>
         </details>
-        <details class="group p-md">
-          <summary class="flex items-center justify-between cursor-pointer list-none">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ausstattung &amp; Details</span>
-            <span class="material-symbols-rounded text-[22px] text-light-on-surface-variant group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
-          </summary>
-          <ul class="pt-sm flex flex-col gap-xs text-light-on-surface-variant">
-            <li data-design-text-token="body-md" class="font-body text-body-md">• Navigationssystem Discover Media</li>
-            <li data-design-text-token="body-md" class="font-body text-body-md">• Einparkhilfe vorne &amp; hinten</li>
-            <li data-design-text-token="body-md" class="font-body text-body-md">• Sitzheizung vorne, Klimaautomatik (2-Zonen)</li>
-            <li data-design-text-token="body-md" class="font-body text-body-md">• Tempomat mit Abstandsassistent (ACC)</li>
-          </ul>
-        </details>
       </section>
 
       <!-- Location -->
@@ -298,22 +591,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
-    <!-- Sticky Bottom Action Bar -->
-    <footer class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container border-t border-light-outline-variant px-screen-margin py-sm">
-      <div class="max-w-2xl mx-auto flex items-center gap-sm">
+    <!-- Sticky Bottom Contact Bar -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-screen-margin py-sm">
+      <div class="max-w-2xl mx-auto grid grid-cols-2 gap-sm">
         <!-- COMPONENT: button-secondary -->
-        <button id="compare-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="toggleCompare(this)" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md py-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0">
-          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">compare_arrows</span>
-          <span data-design-text-token="label-lg">Vergleichen</span>
-        </button>
+        <a href="tel:+498912345678" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" onclick="showContactToast(&#39;Rufe Anbieter an: +49 89 1234 5678&#39;); return false;" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md py-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span class="material-symbols-rounded text-[20px] text-light-primary" aria-hidden="true">call</span>
+          <span data-design-text-token="label-lg">Telefonieren</span>
+        </a>
 
         <!-- COMPONENT: button-with-icon -->
-        <button id="alert-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;permission-sheet&#39;).hidden = false" class="flex-1 inline-flex items-center justify-center gap-xs min-h-[48px] px-md py-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change ease-state-change whitespace-nowrap">
-          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">notifications_active</span>
-          <span data-design-text-token="label-lg">Preisalarm aktivieren</span>
+        <button id="inquiry-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById(&#39;inquiry-sheet&#39;).hidden = false" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md py-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-hover active:bg-light-primary-hover transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span class="material-symbols-rounded text-[20px]" aria-hidden="true">mail</span>
+          <span data-design-text-token="label-lg">Auto anfragen</span>
         </button>
       </div>
     </footer>
+
+    <!-- Inquiry ModalBottomSheet -->
+    <div id="inquiry-sheet" hidden class="fixed inset-0 z-40 flex items-end justify-center bg-light-on-surface/40">
+      <div class="w-full max-w-md bg-light-surface-container-lowest rounded-t-xl border-t border-light-outline-variant p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container">
+              <span class="material-symbols-rounded text-[20px]" aria-hidden="true">mail</span>
+            </span>
+            <div class="flex flex-col">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Auto anfragen</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">VW Golf 1.5 TSI · 18.990 €</span>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;inquiry-sheet&#39;).hidden = true" aria-label="Schließen" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-rounded text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <textarea rows="3" aria-label="Nachricht an den Anbieter" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-md font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">Hallo, ist der VW Golf 1.5 TSI Comfortline noch verfügbar? Wann wäre eine Besichtigung möglich?</textarea>
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" onclick="document.getElementById(&#39;inquiry-sheet&#39;).hidden = true" class="min-h-[48px] rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Abbrechen</span>
+          </button>
+          <button type="button" onclick="sendInquiry()" class="min-h-[48px] rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-hover active:bg-light-primary-hover transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span data-design-text-token="label-lg">Anfrage senden</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- Pre-permission Explanation Sheet -->
     <div id="permission-sheet" hidden class="fixed inset-0 z-40 flex items-end justify-center bg-light-on-surface/40">
@@ -331,16 +653,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="button" onclick="document.getElementById(&#39;permission-sheet&#39;).hidden = true" class="min-h-[48px] rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-lg">
             <span data-design-text-token="label-lg">Abbrechen</span>
           </button>
-          <button type="button" onclick="activateAlert()" class="min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+          <button type="button" onclick="activateAlert()" class="min-h-[48px] rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-hover active:bg-light-primary-hover transition-colors duration-state-change ease-state-change font-label text-label-lg">
             <span data-design-text-token="label-lg">Weiter</span>
           </button>
         </div>
       </div>
     </div>
 
+    <!-- Contact Toast -->
+    <div id="contact-toast" hidden class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-md py-sm rounded-md bg-light-inverse-surface text-light-inverse-on-surface font-body text-body-md whitespace-nowrap">
+      <span id="contact-toast-text" data-design-text-token="body-md">Anfrage gesendet</span>
+    </div>
+
   </div>
 
   <script>
+    function toggleAllEquipment(btn) {
+      var details = document.querySelectorAll('#equipment-accordion details');
+      var anyClosed = Array.prototype.some.call(details, function(d) { return !d.open; });
+      details.forEach(function(d) { d.open = anyClosed; });
+      var label = btn.querySelector('[data-design-text-token]');
+      if (label) label.textContent = anyClosed ? 'Alle schließen' : 'Alle öffnen';
+    }
     function toggleCompare(btn) {
       var label = btn.querySelector('[data-design-text-token]');
       if (label.textContent === 'Vergleichen') {
@@ -355,8 +689,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('permission-sheet').hidden = true;
       var btn = document.getElementById('alert-btn');
       btn.querySelector('[data-design-text-token]').textContent = 'Preisalarm aktiv';
-      btn.classList.remove('bg-light-primary', 'text-light-on-primary');
       btn.classList.add('bg-light-primary-container', 'text-light-on-primary-container');
+    }
+    function sendInquiry() {
+      document.getElementById('inquiry-sheet').hidden = true;
+      showContactToast('Anfrage an Anbieter gesendet');
+    }
+    function showContactToast(msg) {
+      var t = document.getElementById('contact-toast');
+      document.getElementById('contact-toast-text').textContent = msg;
+      t.hidden = false;
+      clearTimeout(window._contactTimer);
+      window._contactTimer = setTimeout(function() { t.hidden = true; }, 2400);
     }
   </script>
 

@@ -72,6 +72,14 @@ class CompareCubit extends Cubit<CompareState> {
     return removed;
   }
 
+  /// «Vergleichsliste leeren». Returns the removed cars for «Rückgängig».
+  List<Car> clear() {
+    final removed = state.cars;
+    emit(state.copyWith(cars: const []));
+    unawaited(_persist());
+    return removed;
+  }
+
   void onlyDifferencesChanged({required bool value}) =>
       emit(state.copyWith(onlyDifferences: value));
 

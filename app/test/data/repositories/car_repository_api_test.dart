@@ -2,9 +2,13 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:app/data/repositories/car_repository_api.dart';
+import 'package:app/data/repositories/promotion_repository_api.dart';
 import 'package:app/data/services/api_client.dart';
+import 'package:app/domain/models/equipment.dart';
 import 'package:app/domain/models/fuel.dart';
+import 'package:app/domain/models/promotion.dart';
 import 'package:app/domain/models/search_filter.dart';
+import 'package:app/domain/models/seller_type.dart';
 import 'package:app/domain/models/sort_order.dart';
 import 'package:app/domain/models/transmission.dart';
 import 'package:app/utils/app_exception.dart';
@@ -17,6 +21,7 @@ class _FakeAdapter implements HttpClientAdapter {
 
   final Map<String, (int, String)> routes;
   final requests = <Uri>[];
+  final bodies = <Object?>[];
 
   @override
   Future<ResponseBody> fetch(
@@ -25,6 +30,7 @@ class _FakeAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requests.add(options.uri);
+    bodies.add(options.data);
     final (status, body) = routes[options.uri.path] ?? (404, '{}');
     return ResponseBody.fromString(
       body,
@@ -46,7 +52,18 @@ const _carJson = '''
 "fuel":"petrol","transmission":"automatic","power_ps":130,"color":"Schwarz",
 "city":"80331 München","image_urls":["https://picsum.photos/seed/a/800/600"],
 "description":"Scheckheftgepflegt.","is_sold":false,
-"listed_at":"2026-12-01T10:00:00Z","consumption_l100km":5.4,"distance_km":null}''';
+"listed_at":"2026-12-01T10:00:00Z","consumption_l100km":5.4,"distance_km":null,
+"seller_type":"private","seller_phone":"+498999998123","equipment":[
+{"id":"tempomat","category":"comfort","group":"Fahren & Parken","name":"Tempomat"},
+{"id":"5-sitzer","category":"other","group":"","name":"5-Sitzer"}]}''';
+
+const _promotionsJson = '''
+[{"id":"deals","title":"Deals des Tages","subtitle":"Bis 31.12.","badge":"Top-Aktion",
+"headline":"Starke Vorteile","circle_badge":"Top","icon":"percent","accent":"green",
+"car_label":"Deal","benefits":[{"icon":"sell","text":"Rabatt","highlight":true}],
+"car":$_carJson},
+{"id":"leer","title":"Leer","subtitle":"","badge":"","headline":"Ohne Auto",
+"circle_badge":"","icon":"","accent":"red","car_label":"","benefits":[],"car":null}]''';
 
 const _evJson = '''
 {"id":"c0004","make":"VW","model":"ID.3","variant":"Pro","price_eur":24990,
@@ -58,6 +75,7 @@ const _evJson = '''
 void main() {
   late _FakeAdapter adapter;
   late CarRepositoryApi repo;
+  late PromotionRepositoryApi promotions;
 
   setUp(() {
     adapter = _FakeAdapter({
@@ -72,6 +90,8 @@ void main() {
         '[{"date":"2026-11-01","price_eur":20190},'
             '{"date":"2026-11-02","price_eur":18990}]',
       ),
+      '/api/v1/cars/c0001/inquiries': (204, ''),
+      '/api/v1/promotions': (200, _promotionsJson),
       '/api/v1/makes': (200, '["Audi","VW"]'),
       '/api/v1/models': (200, '["Golf","Polo"]'),
     });
@@ -81,7 +101,9 @@ void main() {
         listFormat: ListFormat.multi,
       ),
     )..httpClientAdapter = adapter;
-    repo = CarRepositoryApi(ApiClient(baseUrl: 'http://api.test', dio: dio));
+    final api = ApiClient(baseUrl: 'http://api.test', dio: dio);
+    repo = CarRepositoryApi(api);
+    promotions = PromotionRepositoryApi(api);
   });
 
   test('search sends Go query names and parses the page', () async {
@@ -128,6 +150,34 @@ void main() {
     expect(await repo.makes(), ['Audi', 'VW']);
     expect(await repo.models({'VW'}), ['Golf', 'Polo']);
     expect(adapter.requests.last.queryParametersAll['make'], ['VW']);
+  });
+
+  test('details carry equipment and seller', () async {
+    final car = await repo.getById('c0001');
+    expect(car.sellerType, SellerType.private);
+    expect(car.sellerPhone, '+498999998123');
+    expect(car.equipment.map((e) => (e.category, e.group, e.name)), [
+      (EquipmentCategory.comfort, 'Fahren & Parken', 'Tempomat'),
+      (EquipmentCategory.other, '', '5-Sitzer'),
+    ]);
+  });
+
+  test('inquiry is posted as JSON', () async {
+    await repo.sendInquiry('c0001', 'Noch da?');
+    expect(adapter.requests.single.path, '/api/v1/cars/c0001/inquiries');
+    expect(adapter.bodies.single, {'message': 'Noch da?'});
+    await expectLater(
+      repo.sendInquiry('nope', 'x'),
+      throwsA(isA<NotFoundException>()),
+    );
+  });
+
+  test('promotions with and without a car', () async {
+    final [deals, empty] = await promotions.list();
+    expect(deals.accent, PromotionAccent.green);
+    expect(deals.car?.title, 'VW Golf 1.5 TSI');
+    expect(deals.benefits.single.highlight, isTrue);
+    expect(empty.car, isNull);
   });
 
   test('404 → NotFoundException', () {

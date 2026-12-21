@@ -17,14 +17,14 @@ enum CompareRow {
 
   /// Value used to compare cars. `null` = unknown (consumption of an EV).
   Object? valueOf(Car car) => switch (this) {
-        CompareRow.price => car.priceEur,
-        CompareRow.year => car.firstRegistrationYear,
-        CompareRow.mileage => car.mileageKm,
-        CompareRow.fuel => car.fuel,
-        CompareRow.transmission => car.transmission,
-        CompareRow.power => car.powerPs,
-        CompareRow.consumption => car.consumptionL100km,
-      };
+    CompareRow.price => car.priceEur,
+    CompareRow.year => car.firstRegistrationYear,
+    CompareRow.mileage => car.mileageKm,
+    CompareRow.fuel => car.fuel,
+    CompareRow.transmission => car.transmission,
+    CompareRow.power => car.powerPs,
+    CompareRow.consumption => car.consumptionL100km,
+  };
 
   /// True when every car has the same value – hidden by «Nur Unterschiede».
   bool allEqual(List<Car> cars) => cars.map(valueOf).toSet().length <= 1;

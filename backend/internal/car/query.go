@@ -12,7 +12,8 @@ const carColumns = `
 	NULLIF(prev.price_eur, c.price_eur) AS previous_price_eur,
 	c.first_registration_year, c.mileage_km, c.fuel, c.transmission,
 	c.power_ps, c.color, c.city, c.image_urls, c.description, c.is_sold,
-	c.listed_at, c.consumption_l100km, c.distance_km`
+	c.listed_at, c.consumption_l100km, c.distance_km, c.seller_type,
+	c.seller_phone`
 
 // prevPriceJoin finds the last known price at least 7 days old.
 const prevPriceJoin = `

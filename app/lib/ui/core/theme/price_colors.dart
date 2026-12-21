@@ -5,55 +5,66 @@ import 'package:material_ui/material_ui.dart';
 class PriceColors extends ThemeExtension<PriceColors> {
   const PriceColors({
     required this.drop,
+    required this.onDrop,
+    required this.dropContainer,
+    required this.onDropContainer,
     required this.rise,
-    required this.bestValueBackground,
-    required this.onBestValue,
+    required this.riseContainer,
+    required this.onRiseContainer,
   });
 
   final Color drop;
+  final Color onDrop;
+
+  /// Badge «↓ 500 €» and the best value in the comparison.
+  final Color dropContainer;
+  final Color onDropContainer;
+
   final Color rise;
-  final Color bestValueBackground;
+  final Color riseContainer;
+  final Color onRiseContainer;
 
-  /// Text on [bestValueBackground] («✓ Bestwert»).
-  final Color onBestValue;
-
-  static const light = PriceColors(
-    drop: Color(0xFF1B8A4B),
-    rise: Color(0xFFC62828),
-    bestValueBackground: Color(0xFFE8F5EE),
-    onBestValue: Color(0xFF0E4F2A),
-  );
-
-  static const dark = PriceColors(
-    drop: Color(0xFF4CC38A),
-    rise: Color(0xFFEF6B6B),
-    bestValueBackground: Color(0xFF1F3A2C),
-    onBestValue: Color(0xFF91F8AD),
+  static const standard = PriceColors(
+    drop: Color(0xFF0B7A4B),
+    onDrop: Colors.white,
+    dropContainer: Color(0xFFE6F4EE),
+    onDropContainer: Color(0xFF095C38),
+    rise: Color(0xFFD90A1E),
+    riseContainer: Color(0xFFFDE8EA),
+    onRiseContainer: Color(0xFF7A0410),
   );
 
   @override
   PriceColors copyWith({
     Color? drop,
+    Color? onDrop,
+    Color? dropContainer,
+    Color? onDropContainer,
     Color? rise,
-    Color? bestValueBackground,
-    Color? onBestValue,
-  }) =>
-      PriceColors(
-        drop: drop ?? this.drop,
-        rise: rise ?? this.rise,
-        bestValueBackground: bestValueBackground ?? this.bestValueBackground,
-        onBestValue: onBestValue ?? this.onBestValue,
-      );
+    Color? riseContainer,
+    Color? onRiseContainer,
+  }) => PriceColors(
+    drop: drop ?? this.drop,
+    onDrop: onDrop ?? this.onDrop,
+    dropContainer: dropContainer ?? this.dropContainer,
+    onDropContainer: onDropContainer ?? this.onDropContainer,
+    rise: rise ?? this.rise,
+    riseContainer: riseContainer ?? this.riseContainer,
+    onRiseContainer: onRiseContainer ?? this.onRiseContainer,
+  );
 
   @override
   PriceColors lerp(PriceColors? other, double t) {
     if (other == null) return this;
+    Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
     return PriceColors(
-      drop: Color.lerp(drop, other.drop, t)!,
-      rise: Color.lerp(rise, other.rise, t)!,
-      bestValueBackground:
-          Color.lerp(bestValueBackground, other.bestValueBackground, t)!,
-      onBestValue: Color.lerp(onBestValue, other.onBestValue, t)!,
+      drop: mix(drop, other.drop),
+      onDrop: mix(onDrop, other.onDrop),
+      dropContainer: mix(dropContainer, other.dropContainer),
+      onDropContainer: mix(onDropContainer, other.onDropContainer),
+      rise: mix(rise, other.rise),
+      riseContainer: mix(riseContainer, other.riseContainer),
+      onRiseContainer: mix(onRiseContainer, other.onRiseContainer),
     );
   }
 }

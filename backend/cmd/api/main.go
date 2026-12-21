@@ -15,6 +15,7 @@ import (
 	"github.com/autofinder/backend/internal/config"
 	"github.com/autofinder/backend/internal/db"
 	"github.com/autofinder/backend/internal/httpx"
+	"github.com/autofinder/backend/internal/promotion"
 )
 
 func main() {
@@ -54,7 +55,9 @@ func run() error {
 	}
 
 	mux := http.NewServeMux()
-	car.NewHandler(car.NewService(car.NewRepository(pool)), log).Register(mux)
+	cars := car.NewRepository(pool)
+	car.NewHandler(car.NewService(cars), log).Register(mux)
+	promotion.NewHandler(promotion.NewService(promotion.NewRepository(pool), cars), log).Register(mux)
 
 	srv := &http.Server{
 		Addr: ":" + cfg.Port,

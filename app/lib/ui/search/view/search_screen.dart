@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app/config/di.dart';
 import 'package:app/domain/models/car.dart';
 import 'package:app/domain/models/search_filter.dart';
@@ -7,6 +9,8 @@ import 'package:app/routing/routes.dart';
 import 'package:app/ui/compare/bloc/compare_cubit.dart';
 import 'package:app/ui/compare/widgets/compare_actions.dart';
 import 'package:app/ui/core/widgets/state_views.dart';
+import 'package:app/ui/promotions/bloc/promotions_cubit.dart';
+import 'package:app/ui/promotions/widgets/promotion_circles.dart';
 import 'package:app/ui/search/bloc/search_bloc.dart';
 import 'package:app/ui/search/widgets/active_filter_chips.dart';
 import 'package:app/ui/search/widgets/car_card.dart';
@@ -65,6 +69,8 @@ class _SearchView extends StatelessWidget {
               ),
             ),
             ActiveFilterChips(onOpenFilters: () => _openFilters(context)),
+            const _Header(),
+            const Divider(height: 1),
             const Expanded(child: _Results()),
           ],
         ),
@@ -88,10 +94,15 @@ class _Results extends StatelessWidget {
 
     return switch (state.status) {
       SearchStatus.initial || SearchStatus.loading => ListView.separated(
-        padding: const EdgeInsets.all(16),
-        itemCount: 3,
+        padding: const EdgeInsets.only(bottom: 16),
+        itemCount: 4,
         separatorBuilder: (_, _) => const SizedBox(height: 16),
-        itemBuilder: (_, _) => const CarCardSkeleton(),
+        itemBuilder: (_, i) => i == 0
+            ? const PromotionCircles()
+            : const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: CarCardSkeleton(),
+              ),
       ),
       SearchStatus.failure => StateView(
         icon: Icons.cloud_off_rounded,
@@ -138,6 +149,7 @@ class _List extends StatelessWidget {
 
     return RefreshIndicator(
       onRefresh: () async {
+        unawaited(context.read<PromotionsCubit>().load());
         bloc.add(const SearchRequested());
         await bloc.stream.firstWhere((s) => s.status != SearchStatus.loading);
       },
@@ -153,28 +165,31 @@ class _List extends StatelessWidget {
           return false;
         },
         child: ListView.separated(
-          padding: const EdgeInsets.all(16),
-          itemCount: rowCount + 2, // header + footer
+          padding: const EdgeInsets.only(bottom: 16),
+          itemCount: rowCount + 2, // promotions + footer
           separatorBuilder: (_, _) => const SizedBox(height: 16),
           itemBuilder: (context, i) {
-            if (i == 0) return _Header(total: state.total);
+            if (i == 0) return const PromotionCircles();
             if (i == rowCount + 1) return _Footer(state: state);
             final row = i - 1;
             final cars = state.cars.skip(row * columns).take(columns).toList();
             // A row of cards instead of a GridView: cards keep their natural
             // height, so large text never gets clipped.
-            return IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 16,
-                children: [
-                  for (var c = 0; c < columns; c++)
-                    Expanded(
-                      child: c < cars.length
-                          ? card(cars[c])
-                          : const SizedBox.shrink(),
-                    ),
-                ],
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 16,
+                  children: [
+                    for (var c = 0; c < columns; c++)
+                      Expanded(
+                        child: c < cars.length
+                            ? card(cars[c])
+                            : const SizedBox.shrink(),
+                      ),
+                  ],
+                ),
               ),
             );
           },
@@ -184,24 +199,39 @@ class _List extends StatelessWidget {
   }
 }
 
-/// «128 Fahrzeuge» on the left, sort button on the right.
+/// «128 Fahrzeuge» on the left, sort button on the right. Stays on top
+/// while the list scrolls.
 class _Header extends StatelessWidget {
-  const _Header({required this.total});
-  final int total;
+  const _Header();
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: Text(
-          context.l10n.resultsCount(total),
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final state = context.watch<SearchBloc>().state;
+    // While a new result loads the old number would be wrong.
+    final isKnown =
+        state.cars.isNotEmpty || state.status == SearchStatus.success;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+      child: Row(
+        children: [
+          Text(
+            isKnown ? context.l10n.resultsCount(state.total) : '',
+            style: theme.textTheme.labelLarge?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          // Long labels («Kilometerstand aufsteigend») shrink with «…».
+          const Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: SortButton(),
+            ),
+          ),
+        ],
       ),
-      // Long labels («Kilometerstand aufsteigend») shrink with «…».
-      const Flexible(child: SortButton()),
-    ],
-  );
+    );
+  }
 }
 
 class _Footer extends StatelessWidget {

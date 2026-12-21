@@ -71,6 +71,12 @@ final class CarRepositoryApi implements CarRepository {
       });
 
   @override
+  Future<void> sendInquiry(String id, String message) => _api.post(
+        '/api/v1/cars/${Uri.encodeComponent(id)}/inquiries',
+        body: {'message': message},
+      );
+
+  @override
   Future<List<String>> makes() => _parse(() async {
         final json = await _api.get<List<dynamic>>('/api/v1/makes');
         return json.cast<String>();

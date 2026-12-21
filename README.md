@@ -1,7 +1,7 @@
 # AutoFinder
 
 Used-car search for Germany (cars up to 30.000 €): search with filters, car details with a price history,
-side-by-side comparison of up to 4 cars, and price alerts («Merkliste»).
+side-by-side comparison of up to 4 cars, price alerts («Merkliste»), promotions as full-screen stories, and settings.
 
 ```
 auto_seller/
@@ -20,11 +20,11 @@ Layered, feature-first. Dependencies point inwards: UI → domain ← data.
 
 | Folder | Contents |
 | --- | --- |
-| `lib/domain/` | Plain models (freezed: `Car`, `PricePoint`, `SearchFilter`, `WatchlistEntry`, …) and interfaces: `CarRepository`, `CompareStore`, `WatchlistStore`, `NotificationPermissionService`, `ConnectivityService` |
-| `lib/data/` | Implementations: `CarRepositoryApi` (Dio, DTOs + mappers), shared_preferences stores, connectivity_plus, stub notification permission |
-| `lib/ui/<feature>/{bloc,view,widgets}` | `search`, `car_details`, `compare`, `watchlist`; `ui/core` holds theme (`PriceColors` extension), shared widgets, enum labels |
+| `lib/domain/` | Plain models (freezed: `Car`, `PricePoint`, `SearchFilter`, `WatchlistEntry`, `Equipment`, `Promotion`, `AppSettings`, …) and interfaces: `CarRepository`, `PromotionRepository`, `CompareStore`, `WatchlistStore`, `SettingsStore`, `NotificationPermissionService`, `ConnectivityService`, `CallService` |
+| `lib/data/` | Implementations: `CarRepositoryApi`, `PromotionRepositoryApi` (Dio, DTOs + mappers), shared_preferences stores, url_launcher (calls), connectivity_plus, stub notification permission |
+| `lib/ui/<feature>/{bloc,view,widgets}` | `search`, `car_details`, `compare`, `watchlist`, `promotions`, `settings`, `welcome`; `ui/core` holds theme (`PriceColors` extension), shared widgets, enum labels |
 | `lib/config/di.dart` | get_it registrations |
-| `lib/routing/` | go_router: 3 tabs (StatefulShellRoute) + `/car/:id` |
+| `lib/routing/` | go_router: 4 tabs (StatefulShellRoute) + `/car/:id`, `/promotion/:id`, `/welcome` |
 | `lib/l10n/` | `app_de.arb` (template) + `app_en.arb`, used via `context.l10n` |
 
 State: flutter_bloc. Screen state lives in screen-scoped blocs (`SearchBloc`, `FilterCubit`, `CarDetailsCubit`).
@@ -32,7 +32,12 @@ App-wide state is provided above the router in `app.dart`:
 
 - `CompareCubit` stores up to 4 car snapshots locally, so comparison also works offline.
 - `WatchlistCubit` keeps price alerts locally and drives the unread dot on the tab.
+- `SettingsCubit` stores the settings (push, minimum saving, language, start screen seen) and is read before `runApp`.
+- `PromotionsCubit` loads the promotions for the circles on the search screen and the stories.
 - `ConnectivityCubit` shows the «Keine Internetverbindung» banner.
+
+The app has one fixed colour palette (`AppTheme.theme`); the system's dark mode is ignored on purpose. The start
+screen opens on the first launch only and can be opened again from the settings.
 
 Push notifications (FCM) are not built yet. `NotificationPermissionService` has a stub implementation. Replace it
 in `di.dart` with a real one; the UI does not change.
@@ -44,9 +49,11 @@ Go 1.25+, `net/http` ServeMux (Go 1.22 patterns), pgx v5, `log/slog`.
 ```
 cmd/api/            main: config → DB connect (with retry) → migrations → seed → HTTP server, graceful shutdown
 internal/config/    environment variables
-internal/db/        pool, embedded SQL migrations (run on start), demo seed (60 cars, 90 days of history)
+internal/db/        pool, embedded SQL migrations (run on start), demo seed (60 cars, 90 days of history,
+                    equipment, 5 promotions)
 internal/car/       repository (SQL) → service → HTTP handlers
-internal/httpx/     CORS, request logging, panic recovery
+internal/promotion/ promotions: repository + handler
+internal/httpx/     JSON helpers, CORS, request logging, panic recovery
 ```
 
 All SQL is parameterized. Sort values are mapped through an allow-list.
@@ -59,8 +66,10 @@ All JSON is snake_case. Prices are integer euros.
 | --- | --- |
 | `GET /api/v1/cars` | `{items, total, page, has_more}` |
 | `GET /api/v1/cars/count` | `{count}`; takes the same filters as `/cars` |
-| `GET /api/v1/cars/{id}` | car; `404` if it does not exist |
+| `GET /api/v1/cars/{id}` | car with `equipment`; `404` if it does not exist |
 | `GET /api/v1/cars/{id}/price-history` | `[{date: "2026-12-20", price_eur}]`, oldest first |
+| `POST /api/v1/cars/{id}/inquiries` | body `{message}` (max. 2000 characters) → `204`; `400` invalid, `404` unknown car, `409` sold car |
+| `GET /api/v1/promotions` | active promotions in display order, each with its `car` (`null` if none or sold) |
 | `GET /api/v1/makes` | `["Audi", …]` |
 | `GET /api/v1/models?make=VW&make=BMW` | `["Golf", …]` |
 | `GET /healthz` | `{status: "ok"}`, or `503` when the database is down |
@@ -86,6 +95,12 @@ Car fields:
 - `image_urls`, `description`
 - `is_sold`, `listed_at` (RFC 3339)
 - `consumption_l100km` (`null` for electric cars)
+- `seller_type` (`private|dealer`), `seller_phone`
+- `equipment` (only in `/cars/{id}`): `[{id, category, group, name}]`, category is
+  `comfort|multimedia|safety|transmission|environment|extras|other`
+
+The equipment catalogue (111 entries, German) is in `002_equipment.sql`. Inquiries are only stored in the `inquiries`
+table; nothing forwards them to the seller yet. Demo phone numbers are reserved numbers that reach nobody.
 
 Demo car photos are real, freely licensed photos from Wikimedia Commons (CC BY / CC BY-SA / CC0 / public
 domain); authors and licenses are listed in [Docs/IMAGE_CREDITS.md](Docs/IMAGE_CREDITS.md).
@@ -124,7 +139,7 @@ Environment variables:
 | `PORT` | `8080` | HTTP port |
 | `CORS_ORIGINS` | `*` | Comma-separated origins for Flutter web |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn` or `error` |
-| `SEED` | `true` | Add demo cars when the database is empty |
+| `SEED` | `true` | Add demo cars, equipment and promotions where they are missing |
 
 ### App
 

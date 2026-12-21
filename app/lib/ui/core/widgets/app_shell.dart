@@ -43,6 +43,7 @@ class AppShell extends StatelessWidget {
         ),
         label: l10n.navWatchlist,
       ),
+      (icon: const Icon(Icons.settings_outlined), label: l10n.navSettings),
     ];
 
     final isWide = MediaQuery.sizeOf(context).width >= 600;
@@ -72,13 +73,22 @@ class AppShell extends StatelessWidget {
 
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: _onSelect,
-        destinations: [
-          for (final d in destinations)
-            NavigationDestination(icon: d.icon, label: d.label),
-        ],
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(
+              color: Theme.of(context).colorScheme.outlineVariant,
+            ),
+          ),
+        ),
+        child: NavigationBar(
+          selectedIndex: navigationShell.currentIndex,
+          onDestinationSelected: _onSelect,
+          destinations: [
+            for (final d in destinations)
+              NavigationDestination(icon: d.icon, label: d.label),
+          ],
+        ),
       ),
     );
   }

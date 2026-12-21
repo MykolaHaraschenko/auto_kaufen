@@ -8,5 +8,7 @@ abstract final class AppLinks {
     defaultValue: 'https://autofinder.app',
   );
 
+  static String promotion(String id) => '$_base${Routes.promotion(id)}';
+
   static String car(String id) => '$_base${Routes.carDetails(id)}';
 }

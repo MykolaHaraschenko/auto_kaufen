@@ -1,4 +1,6 @@
+import 'package:app/domain/models/equipment.dart';
 import 'package:app/domain/models/fuel.dart';
+import 'package:app/domain/models/seller_type.dart';
 import 'package:app/domain/models/transmission.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -24,6 +26,10 @@ abstract class Car with _$Car {
     required String description,
     required bool isSold,
     required DateTime listedAt,
+    @Default(SellerType.dealer) SellerType sellerType,
+    @Default('') String sellerPhone, // '' → no phone number
+    /// Only the details request fills this; empty in search results.
+    @Default(<Equipment>[]) List<Equipment> equipment,
     int? previousPriceEur,         // ціна 7 днів тому; null → не змінювалась
     double? consumptionL100km,     // null для електро
     int? distanceKm,               // null, якщо локація невідома

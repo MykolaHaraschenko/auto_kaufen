@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$CarDto {
 
- String get id; String get make; String get model; int get priceEur; int get firstRegistrationYear; int get mileageKm; String get fuel; String get transmission; int get powerPs; DateTime get listedAt; String get variant; String get color; String get city; String get description; List<String> get imageUrls; bool get isSold; int? get previousPriceEur;@JsonKey(name: 'consumption_l100km') double? get consumptionL100km; int? get distanceKm;
+ String get id; String get make; String get model; int get priceEur; int get firstRegistrationYear; int get mileageKm; String get fuel; String get transmission; int get powerPs; DateTime get listedAt; String get variant; String get color; String get city; String get description; List<String> get imageUrls; bool get isSold; String get sellerType; String get sellerPhone; List<EquipmentDto> get equipment; int? get previousPriceEur;@JsonKey(name: 'consumption_l100km') double? get consumptionL100km; int? get distanceKm;
 /// Create a copy of CarDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $CarDtoCopyWith<CarDto> get copyWith => _$CarDtoCopyWithImpl<CarDto>(this as Car
 @override
 bool operator ==(Object other) {
   final _this = this as CarDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CarDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.make, _this.make) || other.make == _this.make)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.priceEur, _this.priceEur) || other.priceEur == _this.priceEur)&&(identical(other.firstRegistrationYear, _this.firstRegistrationYear) || other.firstRegistrationYear == _this.firstRegistrationYear)&&(identical(other.mileageKm, _this.mileageKm) || other.mileageKm == _this.mileageKm)&&(identical(other.fuel, _this.fuel) || other.fuel == _this.fuel)&&(identical(other.transmission, _this.transmission) || other.transmission == _this.transmission)&&(identical(other.powerPs, _this.powerPs) || other.powerPs == _this.powerPs)&&(identical(other.listedAt, _this.listedAt) || other.listedAt == _this.listedAt)&&(identical(other.variant, _this.variant) || other.variant == _this.variant)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.imageUrls, _this.imageUrls)&&(identical(other.isSold, _this.isSold) || other.isSold == _this.isSold)&&(identical(other.previousPriceEur, _this.previousPriceEur) || other.previousPriceEur == _this.previousPriceEur)&&(identical(other.consumptionL100km, _this.consumptionL100km) || other.consumptionL100km == _this.consumptionL100km)&&(identical(other.distanceKm, _this.distanceKm) || other.distanceKm == _this.distanceKm));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CarDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.make, _this.make) || other.make == _this.make)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.priceEur, _this.priceEur) || other.priceEur == _this.priceEur)&&(identical(other.firstRegistrationYear, _this.firstRegistrationYear) || other.firstRegistrationYear == _this.firstRegistrationYear)&&(identical(other.mileageKm, _this.mileageKm) || other.mileageKm == _this.mileageKm)&&(identical(other.fuel, _this.fuel) || other.fuel == _this.fuel)&&(identical(other.transmission, _this.transmission) || other.transmission == _this.transmission)&&(identical(other.powerPs, _this.powerPs) || other.powerPs == _this.powerPs)&&(identical(other.listedAt, _this.listedAt) || other.listedAt == _this.listedAt)&&(identical(other.variant, _this.variant) || other.variant == _this.variant)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.imageUrls, _this.imageUrls)&&(identical(other.isSold, _this.isSold) || other.isSold == _this.isSold)&&(identical(other.sellerType, _this.sellerType) || other.sellerType == _this.sellerType)&&(identical(other.sellerPhone, _this.sellerPhone) || other.sellerPhone == _this.sellerPhone)&&const DeepCollectionEquality().equals(other.equipment, _this.equipment)&&(identical(other.previousPriceEur, _this.previousPriceEur) || other.previousPriceEur == _this.previousPriceEur)&&(identical(other.consumptionL100km, _this.consumptionL100km) || other.consumptionL100km == _this.consumptionL100km)&&(identical(other.distanceKm, _this.distanceKm) || other.distanceKm == _this.distanceKm));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as CarDto;
-  return Object.hashAll([runtimeType,_this.id,_this.make,_this.model,_this.priceEur,_this.firstRegistrationYear,_this.mileageKm,_this.fuel,_this.transmission,_this.powerPs,_this.listedAt,_this.variant,_this.color,_this.city,_this.description,const DeepCollectionEquality().hash(_this.imageUrls),_this.isSold,_this.previousPriceEur,_this.consumptionL100km,_this.distanceKm]);
+  return Object.hashAll([runtimeType,_this.id,_this.make,_this.model,_this.priceEur,_this.firstRegistrationYear,_this.mileageKm,_this.fuel,_this.transmission,_this.powerPs,_this.listedAt,_this.variant,_this.color,_this.city,_this.description,const DeepCollectionEquality().hash(_this.imageUrls),_this.isSold,_this.sellerType,_this.sellerPhone,const DeepCollectionEquality().hash(_this.equipment),_this.previousPriceEur,_this.consumptionL100km,_this.distanceKm]);
 }
 
 @override
 String toString() {
   final _this = this as CarDto;
-  return 'CarDto(id: ${_this.id}, make: ${_this.make}, model: ${_this.model}, priceEur: ${_this.priceEur}, firstRegistrationYear: ${_this.firstRegistrationYear}, mileageKm: ${_this.mileageKm}, fuel: ${_this.fuel}, transmission: ${_this.transmission}, powerPs: ${_this.powerPs}, listedAt: ${_this.listedAt}, variant: ${_this.variant}, color: ${_this.color}, city: ${_this.city}, description: ${_this.description}, imageUrls: ${_this.imageUrls}, isSold: ${_this.isSold}, previousPriceEur: ${_this.previousPriceEur}, consumptionL100km: ${_this.consumptionL100km}, distanceKm: ${_this.distanceKm})';
+  return 'CarDto(id: ${_this.id}, make: ${_this.make}, model: ${_this.model}, priceEur: ${_this.priceEur}, firstRegistrationYear: ${_this.firstRegistrationYear}, mileageKm: ${_this.mileageKm}, fuel: ${_this.fuel}, transmission: ${_this.transmission}, powerPs: ${_this.powerPs}, listedAt: ${_this.listedAt}, variant: ${_this.variant}, color: ${_this.color}, city: ${_this.city}, description: ${_this.description}, imageUrls: ${_this.imageUrls}, isSold: ${_this.isSold}, sellerType: ${_this.sellerType}, sellerPhone: ${_this.sellerPhone}, equipment: ${_this.equipment}, previousPriceEur: ${_this.previousPriceEur}, consumptionL100km: ${_this.consumptionL100km}, distanceKm: ${_this.distanceKm})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $CarDtoCopyWith<$Res>  {
   factory $CarDtoCopyWith(CarDto value, $Res Function(CarDto) _then) = _$CarDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, String make, String model, int priceEur, int firstRegistrationYear, int mileageKm, String fuel, String transmission, int powerPs, DateTime listedAt, String variant, String color, String city, String description, List<String> imageUrls, bool isSold, int? previousPriceEur,@JsonKey(name: 'consumption_l100km') double? consumptionL100km, int? distanceKm
+ String id, String make, String model, int priceEur, int firstRegistrationYear, int mileageKm, String fuel, String transmission, int powerPs, DateTime listedAt, String variant, String color, String city, String description, List<String> imageUrls, bool isSold, String sellerType, String sellerPhone, List<EquipmentDto> equipment, int? previousPriceEur,@JsonKey(name: 'consumption_l100km') double? consumptionL100km, int? distanceKm
 });
 
 
@@ -71,7 +71,7 @@ class _$CarDtoCopyWithImpl<$Res>
 
 /// Create a copy of CarDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? make = null,Object? model = null,Object? priceEur = null,Object? firstRegistrationYear = null,Object? mileageKm = null,Object? fuel = null,Object? transmission = null,Object? powerPs = null,Object? listedAt = null,Object? variant = null,Object? color = null,Object? city = null,Object? description = null,Object? imageUrls = null,Object? isSold = null,Object? previousPriceEur = freezed,Object? consumptionL100km = freezed,Object? distanceKm = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? make = null,Object? model = null,Object? priceEur = null,Object? firstRegistrationYear = null,Object? mileageKm = null,Object? fuel = null,Object? transmission = null,Object? powerPs = null,Object? listedAt = null,Object? variant = null,Object? color = null,Object? city = null,Object? description = null,Object? imageUrls = null,Object? isSold = null,Object? sellerType = null,Object? sellerPhone = null,Object? equipment = null,Object? previousPriceEur = freezed,Object? consumptionL100km = freezed,Object? distanceKm = freezed,}) {
   return _then(CarDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,make: null == make ? _self.make : make // ignore: cast_nullable_to_non_nullable
@@ -89,7 +89,10 @@ as String,city: null == city ? _self.city : city // ignore: cast_nullable_to_non
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,imageUrls: null == imageUrls ? _self.imageUrls : imageUrls // ignore: cast_nullable_to_non_nullable
 as List<String>,isSold: null == isSold ? _self.isSold : isSold // ignore: cast_nullable_to_non_nullable
-as bool,previousPriceEur: freezed == previousPriceEur ? _self.previousPriceEur : previousPriceEur // ignore: cast_nullable_to_non_nullable
+as bool,sellerType: null == sellerType ? _self.sellerType : sellerType // ignore: cast_nullable_to_non_nullable
+as String,sellerPhone: null == sellerPhone ? _self.sellerPhone : sellerPhone // ignore: cast_nullable_to_non_nullable
+as String,equipment: null == equipment ? _self.equipment : equipment // ignore: cast_nullable_to_non_nullable
+as List<EquipmentDto>,previousPriceEur: freezed == previousPriceEur ? _self.previousPriceEur : previousPriceEur // ignore: cast_nullable_to_non_nullable
 as int?,consumptionL100km: freezed == consumptionL100km ? _self.consumptionL100km : consumptionL100km // ignore: cast_nullable_to_non_nullable
 as double?,distanceKm: freezed == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
 as int?,
@@ -177,10 +180,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String make,  String model,  int priceEur,  int firstRegistrationYear,  int mileageKm,  String fuel,  String transmission,  int powerPs,  DateTime listedAt,  String variant,  String color,  String city,  String description,  List<String> imageUrls,  bool isSold,  int? previousPriceEur, @JsonKey(name: 'consumption_l100km')  double? consumptionL100km,  int? distanceKm)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String make,  String model,  int priceEur,  int firstRegistrationYear,  int mileageKm,  String fuel,  String transmission,  int powerPs,  DateTime listedAt,  String variant,  String color,  String city,  String description,  List<String> imageUrls,  bool isSold,  String sellerType,  String sellerPhone,  List<EquipmentDto> equipment,  int? previousPriceEur, @JsonKey(name: 'consumption_l100km')  double? consumptionL100km,  int? distanceKm)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CarDto() when $default != null:
-return $default(_that.id,_that.make,_that.model,_that.priceEur,_that.firstRegistrationYear,_that.mileageKm,_that.fuel,_that.transmission,_that.powerPs,_that.listedAt,_that.variant,_that.color,_that.city,_that.description,_that.imageUrls,_that.isSold,_that.previousPriceEur,_that.consumptionL100km,_that.distanceKm);case _:
+return $default(_that.id,_that.make,_that.model,_that.priceEur,_that.firstRegistrationYear,_that.mileageKm,_that.fuel,_that.transmission,_that.powerPs,_that.listedAt,_that.variant,_that.color,_that.city,_that.description,_that.imageUrls,_that.isSold,_that.sellerType,_that.sellerPhone,_that.equipment,_that.previousPriceEur,_that.consumptionL100km,_that.distanceKm);case _:
   return orElse();
 
 }
@@ -198,10 +201,10 @@ return $default(_that.id,_that.make,_that.model,_that.priceEur,_that.firstRegist
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String make,  String model,  int priceEur,  int firstRegistrationYear,  int mileageKm,  String fuel,  String transmission,  int powerPs,  DateTime listedAt,  String variant,  String color,  String city,  String description,  List<String> imageUrls,  bool isSold,  int? previousPriceEur, @JsonKey(name: 'consumption_l100km')  double? consumptionL100km,  int? distanceKm)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String make,  String model,  int priceEur,  int firstRegistrationYear,  int mileageKm,  String fuel,  String transmission,  int powerPs,  DateTime listedAt,  String variant,  String color,  String city,  String description,  List<String> imageUrls,  bool isSold,  String sellerType,  String sellerPhone,  List<EquipmentDto> equipment,  int? previousPriceEur, @JsonKey(name: 'consumption_l100km')  double? consumptionL100km,  int? distanceKm)  $default,) {final _that = this;
 switch (_that) {
 case _CarDto():
-return $default(_that.id,_that.make,_that.model,_that.priceEur,_that.firstRegistrationYear,_that.mileageKm,_that.fuel,_that.transmission,_that.powerPs,_that.listedAt,_that.variant,_that.color,_that.city,_that.description,_that.imageUrls,_that.isSold,_that.previousPriceEur,_that.consumptionL100km,_that.distanceKm);case _:
+return $default(_that.id,_that.make,_that.model,_that.priceEur,_that.firstRegistrationYear,_that.mileageKm,_that.fuel,_that.transmission,_that.powerPs,_that.listedAt,_that.variant,_that.color,_that.city,_that.description,_that.imageUrls,_that.isSold,_that.sellerType,_that.sellerPhone,_that.equipment,_that.previousPriceEur,_that.consumptionL100km,_that.distanceKm);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -218,10 +221,10 @@ return $default(_that.id,_that.make,_that.model,_that.priceEur,_that.firstRegist
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String make,  String model,  int priceEur,  int firstRegistrationYear,  int mileageKm,  String fuel,  String transmission,  int powerPs,  DateTime listedAt,  String variant,  String color,  String city,  String description,  List<String> imageUrls,  bool isSold,  int? previousPriceEur, @JsonKey(name: 'consumption_l100km')  double? consumptionL100km,  int? distanceKm)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String make,  String model,  int priceEur,  int firstRegistrationYear,  int mileageKm,  String fuel,  String transmission,  int powerPs,  DateTime listedAt,  String variant,  String color,  String city,  String description,  List<String> imageUrls,  bool isSold,  String sellerType,  String sellerPhone,  List<EquipmentDto> equipment,  int? previousPriceEur, @JsonKey(name: 'consumption_l100km')  double? consumptionL100km,  int? distanceKm)?  $default,) {final _that = this;
 switch (_that) {
 case _CarDto() when $default != null:
-return $default(_that.id,_that.make,_that.model,_that.priceEur,_that.firstRegistrationYear,_that.mileageKm,_that.fuel,_that.transmission,_that.powerPs,_that.listedAt,_that.variant,_that.color,_that.city,_that.description,_that.imageUrls,_that.isSold,_that.previousPriceEur,_that.consumptionL100km,_that.distanceKm);case _:
+return $default(_that.id,_that.make,_that.model,_that.priceEur,_that.firstRegistrationYear,_that.mileageKm,_that.fuel,_that.transmission,_that.powerPs,_that.listedAt,_that.variant,_that.color,_that.city,_that.description,_that.imageUrls,_that.isSold,_that.sellerType,_that.sellerPhone,_that.equipment,_that.previousPriceEur,_that.consumptionL100km,_that.distanceKm);case _:
   return null;
 
 }
@@ -231,9 +234,9 @@ return $default(_that.id,_that.make,_that.model,_that.priceEur,_that.firstRegist
 
 /// @nodoc
 
-@JsonSerializable(fieldRename: FieldRename.snake)
+@JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class _CarDto implements CarDto {
-  const _CarDto({required this.id, required this.make, required this.model, required this.priceEur, required this.firstRegistrationYear, required this.mileageKm, required this.fuel, required this.transmission, required this.powerPs, required this.listedAt, this.variant = '', this.color = '', this.city = '', this.description = '',  List<String> imageUrls = const <String>[], this.isSold = false, this.previousPriceEur, @JsonKey(name: 'consumption_l100km') this.consumptionL100km, this.distanceKm}): _imageUrls = imageUrls;
+  const _CarDto({required this.id, required this.make, required this.model, required this.priceEur, required this.firstRegistrationYear, required this.mileageKm, required this.fuel, required this.transmission, required this.powerPs, required this.listedAt, this.variant = '', this.color = '', this.city = '', this.description = '',  List<String> imageUrls = const <String>[], this.isSold = false, this.sellerType = 'dealer', this.sellerPhone = '',  List<EquipmentDto> equipment = const <EquipmentDto>[], this.previousPriceEur, @JsonKey(name: 'consumption_l100km') this.consumptionL100km, this.distanceKm}): _imageUrls = imageUrls,_equipment = equipment;
   factory _CarDto.fromJson(Map<String, dynamic> json) => _$CarDtoFromJson(json);
 
 @override final  String id;
@@ -258,6 +261,15 @@ class _CarDto implements CarDto {
 }
 
 @override@JsonKey() final  bool isSold;
+@override@JsonKey() final  String sellerType;
+@override@JsonKey() final  String sellerPhone;
+ final  List<EquipmentDto> _equipment;
+@override@JsonKey() List<EquipmentDto> get equipment {
+  if (_equipment is EqualUnmodifiableListView) return _equipment;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_equipment);
+}
+
 @override final  int? previousPriceEur;
 @override@JsonKey(name: 'consumption_l100km') final  double? consumptionL100km;
 @override final  int? distanceKm;
@@ -275,18 +287,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CarDto&&(identical(other.id, id) || other.id == id)&&(identical(other.make, make) || other.make == make)&&(identical(other.model, model) || other.model == model)&&(identical(other.priceEur, priceEur) || other.priceEur == priceEur)&&(identical(other.firstRegistrationYear, firstRegistrationYear) || other.firstRegistrationYear == firstRegistrationYear)&&(identical(other.mileageKm, mileageKm) || other.mileageKm == mileageKm)&&(identical(other.fuel, fuel) || other.fuel == fuel)&&(identical(other.transmission, transmission) || other.transmission == transmission)&&(identical(other.powerPs, powerPs) || other.powerPs == powerPs)&&(identical(other.listedAt, listedAt) || other.listedAt == listedAt)&&(identical(other.variant, variant) || other.variant == variant)&&(identical(other.color, color) || other.color == color)&&(identical(other.city, city) || other.city == city)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.imageUrls, _imageUrls)&&(identical(other.isSold, isSold) || other.isSold == isSold)&&(identical(other.previousPriceEur, previousPriceEur) || other.previousPriceEur == previousPriceEur)&&(identical(other.consumptionL100km, consumptionL100km) || other.consumptionL100km == consumptionL100km)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CarDto&&(identical(other.id, id) || other.id == id)&&(identical(other.make, make) || other.make == make)&&(identical(other.model, model) || other.model == model)&&(identical(other.priceEur, priceEur) || other.priceEur == priceEur)&&(identical(other.firstRegistrationYear, firstRegistrationYear) || other.firstRegistrationYear == firstRegistrationYear)&&(identical(other.mileageKm, mileageKm) || other.mileageKm == mileageKm)&&(identical(other.fuel, fuel) || other.fuel == fuel)&&(identical(other.transmission, transmission) || other.transmission == transmission)&&(identical(other.powerPs, powerPs) || other.powerPs == powerPs)&&(identical(other.listedAt, listedAt) || other.listedAt == listedAt)&&(identical(other.variant, variant) || other.variant == variant)&&(identical(other.color, color) || other.color == color)&&(identical(other.city, city) || other.city == city)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.imageUrls, _imageUrls)&&(identical(other.isSold, isSold) || other.isSold == isSold)&&(identical(other.sellerType, sellerType) || other.sellerType == sellerType)&&(identical(other.sellerPhone, sellerPhone) || other.sellerPhone == sellerPhone)&&const DeepCollectionEquality().equals(other.equipment, _equipment)&&(identical(other.previousPriceEur, previousPriceEur) || other.previousPriceEur == previousPriceEur)&&(identical(other.consumptionL100km, consumptionL100km) || other.consumptionL100km == consumptionL100km)&&(identical(other.distanceKm, distanceKm) || other.distanceKm == distanceKm));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hashAll([runtimeType,id,make,model,priceEur,firstRegistrationYear,mileageKm,fuel,transmission,powerPs,listedAt,variant,color,city,description,const DeepCollectionEquality().hash(_imageUrls),isSold,previousPriceEur,consumptionL100km,distanceKm]);
+    return Object.hashAll([runtimeType,id,make,model,priceEur,firstRegistrationYear,mileageKm,fuel,transmission,powerPs,listedAt,variant,color,city,description,const DeepCollectionEquality().hash(_imageUrls),isSold,sellerType,sellerPhone,const DeepCollectionEquality().hash(_equipment),previousPriceEur,consumptionL100km,distanceKm]);
 }
 
 @override
 String toString() {
-    return 'CarDto(id: $id, make: $make, model: $model, priceEur: $priceEur, firstRegistrationYear: $firstRegistrationYear, mileageKm: $mileageKm, fuel: $fuel, transmission: $transmission, powerPs: $powerPs, listedAt: $listedAt, variant: $variant, color: $color, city: $city, description: $description, imageUrls: $imageUrls, isSold: $isSold, previousPriceEur: $previousPriceEur, consumptionL100km: $consumptionL100km, distanceKm: $distanceKm)';
+    return 'CarDto(id: $id, make: $make, model: $model, priceEur: $priceEur, firstRegistrationYear: $firstRegistrationYear, mileageKm: $mileageKm, fuel: $fuel, transmission: $transmission, powerPs: $powerPs, listedAt: $listedAt, variant: $variant, color: $color, city: $city, description: $description, imageUrls: $imageUrls, isSold: $isSold, sellerType: $sellerType, sellerPhone: $sellerPhone, equipment: $equipment, previousPriceEur: $previousPriceEur, consumptionL100km: $consumptionL100km, distanceKm: $distanceKm)';
 }
 
 
@@ -297,7 +309,7 @@ abstract mixin class _$CarDtoCopyWith<$Res> implements $CarDtoCopyWith<$Res> {
   factory _$CarDtoCopyWith(_CarDto value, $Res Function(_CarDto) _then) = __$CarDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String make, String model, int priceEur, int firstRegistrationYear, int mileageKm, String fuel, String transmission, int powerPs, DateTime listedAt, String variant, String color, String city, String description, List<String> imageUrls, bool isSold, int? previousPriceEur,@JsonKey(name: 'consumption_l100km') double? consumptionL100km, int? distanceKm
+ String id, String make, String model, int priceEur, int firstRegistrationYear, int mileageKm, String fuel, String transmission, int powerPs, DateTime listedAt, String variant, String color, String city, String description, List<String> imageUrls, bool isSold, String sellerType, String sellerPhone, List<EquipmentDto> equipment, int? previousPriceEur,@JsonKey(name: 'consumption_l100km') double? consumptionL100km, int? distanceKm
 });
 
 
@@ -314,7 +326,7 @@ class __$CarDtoCopyWithImpl<$Res>
 
 /// Create a copy of CarDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? make = null,Object? model = null,Object? priceEur = null,Object? firstRegistrationYear = null,Object? mileageKm = null,Object? fuel = null,Object? transmission = null,Object? powerPs = null,Object? listedAt = null,Object? variant = null,Object? color = null,Object? city = null,Object? description = null,Object? imageUrls = null,Object? isSold = null,Object? previousPriceEur = freezed,Object? consumptionL100km = freezed,Object? distanceKm = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? make = null,Object? model = null,Object? priceEur = null,Object? firstRegistrationYear = null,Object? mileageKm = null,Object? fuel = null,Object? transmission = null,Object? powerPs = null,Object? listedAt = null,Object? variant = null,Object? color = null,Object? city = null,Object? description = null,Object? imageUrls = null,Object? isSold = null,Object? sellerType = null,Object? sellerPhone = null,Object? equipment = null,Object? previousPriceEur = freezed,Object? consumptionL100km = freezed,Object? distanceKm = freezed,}) {
   return _then(_CarDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,make: null == make ? _self.make : make // ignore: cast_nullable_to_non_nullable
@@ -332,7 +344,10 @@ as String,city: null == city ? _self.city : city // ignore: cast_nullable_to_non
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,imageUrls: null == imageUrls ? _self._imageUrls : imageUrls // ignore: cast_nullable_to_non_nullable
 as List<String>,isSold: null == isSold ? _self.isSold : isSold // ignore: cast_nullable_to_non_nullable
-as bool,previousPriceEur: freezed == previousPriceEur ? _self.previousPriceEur : previousPriceEur // ignore: cast_nullable_to_non_nullable
+as bool,sellerType: null == sellerType ? _self.sellerType : sellerType // ignore: cast_nullable_to_non_nullable
+as String,sellerPhone: null == sellerPhone ? _self.sellerPhone : sellerPhone // ignore: cast_nullable_to_non_nullable
+as String,equipment: null == equipment ? _self._equipment : equipment // ignore: cast_nullable_to_non_nullable
+as List<EquipmentDto>,previousPriceEur: freezed == previousPriceEur ? _self.previousPriceEur : previousPriceEur // ignore: cast_nullable_to_non_nullable
 as int?,consumptionL100km: freezed == consumptionL100km ? _self.consumptionL100km : consumptionL100km // ignore: cast_nullable_to_non_nullable
 as double?,distanceKm: freezed == distanceKm ? _self.distanceKm : distanceKm // ignore: cast_nullable_to_non_nullable
 as int?,

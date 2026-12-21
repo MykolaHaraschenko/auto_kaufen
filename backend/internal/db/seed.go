@@ -116,6 +116,8 @@ var extras = []string{
 	"Apple CarPlay und Android Auto.", "Zahnriemen kürzlich gewechselt.",
 }
 
+func seedID(i int) string { return fmt.Sprintf("c%04d", i+1) }
+
 // GenerateDemoCars builds SeedCount realistic German used cars with a
 // history up to `today`. The same `today` always gives the same data.
 func GenerateDemoCars(today time.Time) []SeedCar {
@@ -126,7 +128,7 @@ func GenerateDemoCars(today time.Time) []SeedCar {
 
 	for i := range SeedCount {
 		spec := catalog[i%len(catalog)]
-		id := fmt.Sprintf("c%04d", i+1)
+		id := seedID(i)
 
 		age := 1 + rng.IntN(8) // years
 		year := today.Year() - age
@@ -250,7 +252,8 @@ func roundPrice(p int) int { return max(990, roundTo(p, 100)-10) }
 
 func roundTo(v, step int) int { return (v + step/2) / step * step }
 
-// Seed inserts the demo cars when the cars table is empty.
+// Seed inserts the demo cars when the cars table is empty, then the demo
+// equipment, sellers and promotions where they are still missing.
 func Seed(ctx context.Context, pool *pgxpool.Pool, log *slog.Logger) error {
 	var n int
 	if err := pool.QueryRow(ctx, "SELECT count(*) FROM cars").Scan(&n); err != nil {
@@ -258,9 +261,17 @@ func Seed(ctx context.Context, pool *pgxpool.Pool, log *slog.Logger) error {
 	}
 	if n > 0 {
 		log.Info("seed skipped, cars exist", "count", n)
-		return nil
+	} else if err := seedCars(ctx, pool, log); err != nil {
+		return err
 	}
+	// Both also fill a database that was seeded by an older version.
+	if err := seedEquipment(ctx, pool, log); err != nil {
+		return err
+	}
+	return seedPromotions(ctx, pool, log)
+}
 
+func seedCars(ctx context.Context, pool *pgxpool.Pool, log *slog.Logger) error {
 	cars := GenerateDemoCars(time.Now())
 	err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
 		for _, c := range cars {

@@ -24,12 +24,11 @@ final class CompareState extends Equatable {
     CompareStatus? status,
     List<Car>? cars,
     bool? onlyDifferences,
-  }) =>
-      CompareState(
-        status: status ?? this.status,
-        cars: cars ?? this.cars,
-        onlyDifferences: onlyDifferences ?? this.onlyDifferences,
-      );
+  }) => CompareState(
+    status: status ?? this.status,
+    cars: cars ?? this.cars,
+    onlyDifferences: onlyDifferences ?? this.onlyDifferences,
+  );
 
   @override
   List<Object?> get props => [status, cars, onlyDifferences];

@@ -12,12 +12,9 @@ part 'car_details_state.dart';
 
 /// Loads one car and its price history in parallel.
 class CarDetailsCubit extends Cubit<CarDetailsState> {
-  CarDetailsCubit(
-    this._repository,
-    this.carId, {
-    DateTime Function()? now,
-  })  : _now = now ?? DateTime.now,
-        super(const CarDetailsLoading());
+  CarDetailsCubit(this._repository, this.carId, {DateTime Function()? now})
+    : _now = now ?? DateTime.now,
+      super(const CarDetailsLoading());
 
   final CarRepository _repository;
   final String carId;
@@ -28,6 +25,16 @@ class CarDetailsCubit extends Cubit<CarDetailsState> {
 
   /// Window of «↓ 1.200 € seit 12.11.» under the price.
   static const changeDays = 30;
+
+  /// «Anfrage senden». Returns whether the message was stored.
+  Future<bool> sendInquiry(String message) async {
+    try {
+      await _repository.sendInquiry(carId, message);
+      return true;
+    } on AppException {
+      return false;
+    }
+  }
 
   /// First load and «Erneut versuchen».
   Future<void> load() async {
@@ -53,10 +60,7 @@ class CarDetailsCubit extends Cubit<CarDetailsState> {
             for (final p in history)
               if (!p.date.isBefore(cutoff)) p,
           ],
-          priceChange: PriceChange.fromHistory(
-            history,
-            now: now,
-          ),
+          priceChange: PriceChange.fromHistory(history, now: now),
         ),
       );
     } on NotFoundException {

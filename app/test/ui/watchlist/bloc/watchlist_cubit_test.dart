@@ -99,6 +99,38 @@ void main() {
     );
   });
 
+  test('minimum saving hides small drops, but never a sale', () async {
+    when(store.read).thenAnswer((_) async => [entry('1', 19790)]); // −800 €
+    when(() => repo.getById('1')).thenAnswer((_) async => golf);
+    final cubit = build();
+    await cubit.load();
+    expect(cubit.state.hasUnread, isTrue);
+    cubit.minSavingChanged(1000);
+    expect(cubit.state.hasUnread, isFalse);
+    cubit.minSavingChanged(500);
+    expect(cubit.state.hasUnread, isTrue);
+
+    when(store.read).thenAnswer((_) async => [entry('2', 22300)]);
+    when(() => repo.getById('2')).thenAnswer((_) async => audi);
+    cubit.minSavingChanged(1000);
+    await cubit.load();
+    expect(cubit.state.hasUnread, isTrue);
+  });
+
+  test('enableNotifications opens the system page when refused', () async {
+    when(permission.request).thenAnswer((_) async => false);
+    when(permission.openSettings).thenAnswer((_) async {});
+    when(permission.isGranted).thenAnswer((_) async => false);
+    final cubit = build();
+    await cubit.enableNotifications();
+    verify(permission.openSettings).called(1);
+    expect(cubit.state.permissionGranted, isFalse);
+
+    when(permission.request).thenAnswer((_) async => true);
+    await cubit.enableNotifications();
+    expect(cubit.state.permissionGranted, isTrue);
+  });
+
   test('subscribe saves price and date; unsubscribe + restore', () async {
     final cubit = build();
     expect(await cubit.subscribe(golf), isTrue);

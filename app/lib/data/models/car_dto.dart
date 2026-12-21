@@ -1,3 +1,4 @@
+import 'package:app/data/models/equipment_dto.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'car_dto.freezed.dart';
@@ -6,7 +7,7 @@ part 'car_dto.g.dart';
 /// Car exactly as the API sends it.
 @freezed
 abstract class CarDto with _$CarDto {
-  @JsonSerializable(fieldRename: FieldRename.snake)
+  @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
   const factory CarDto({
     required String id,
     required String make,
@@ -24,6 +25,9 @@ abstract class CarDto with _$CarDto {
     @Default('') String description,
     @Default(<String>[]) List<String> imageUrls,
     @Default(false) bool isSold,
+    @Default('dealer') String sellerType, // "private" | "dealer"
+    @Default('') String sellerPhone,
+    @Default(<EquipmentDto>[]) List<EquipmentDto> equipment,
     int? previousPriceEur,
     @JsonKey(name: 'consumption_l100km') double? consumptionL100km,
     int? distanceKm,

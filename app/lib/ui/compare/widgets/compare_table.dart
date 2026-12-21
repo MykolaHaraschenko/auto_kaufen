@@ -10,7 +10,7 @@ import 'package:app/utils/formatters.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Table with a pinned first column (row names). The car columns scroll
-/// sideways when there are more than two cars.
+/// sideways when they do not fit.
 ///
 /// Both halves are separate widgets, so every row has a fixed height that
 /// grows with the text scale; that keeps the halves aligned.
@@ -28,12 +28,14 @@ class CompareTable extends StatelessWidget {
   final ValueChanged<String> onRemove;
   final ValueChanged<String> onOpen;
 
-  static const _labelWidth = 112.0;
-  static const _scrollColumnWidth = 156.0;
+  static const _minColumnWidth = 156.0;
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final scaler = MediaQuery.textScalerOf(context);
+    // Icon + «Kilometerstand» on one line.
+    final labelWidth = 48 + scaler.scale(104);
     final rows = [
       for (final row in CompareRow.values)
         if (!onlyDifferences || !row.allEqual(cars)) row,
@@ -43,21 +45,38 @@ class CompareTable extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final available = constraints.maxWidth - _labelWidth;
-        final scrolls = cars.length > 2;
-        final columnWidth = scrolls
-            ? _scrollColumnWidth
-            : math.max(_scrollColumnWidth / 1.5, available / cars.length);
+        final available = constraints.maxWidth - labelWidth;
+        // Never narrower: «32.500 km» with «✓ Bestwert» has to fit.
+        final columnWidth = math.max(
+          _minColumnWidth,
+          available / cars.length,
+        );
         final photoHeight = (columnWidth - 16) * 3 / 4;
         final headerHeight = photoHeight + 16 + scaler.scale(20) * 2 + 8;
 
-        final labels = SizedBox(
-          width: _labelWidth,
+        final labels = Container(
+          width: labelWidth,
+          decoration: BoxDecoration(
+            color: scheme.surfaceContainerLow,
+            border: Border(right: BorderSide(color: scheme.outlineVariant)),
+          ),
           child: Column(
             children: [
-              SizedBox(height: headerHeight),
-              for (final row in rows)
-                _LabelCell(row: row, height: rowHeight),
+              SizedBox(
+                height: headerHeight,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Text(
+                      context.l10n.compareSpecs,
+                      style: Theme.of(context).textTheme.labelMedium
+                          ?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
+                  ),
+                ),
+              ),
+              for (final row in rows) _LabelCell(row: row, height: rowHeight),
             ],
           ),
         );
@@ -97,7 +116,6 @@ class CompareTable extends StatelessWidget {
             Expanded(
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                physics: scrolls ? null : const NeverScrollableScrollPhysics(),
                 child: columns,
               ),
             ),
@@ -120,10 +138,7 @@ class _LabelCell extends StatelessWidget {
     final theme = Theme.of(context);
     final (icon, label) = switch (row) {
       CompareRow.price => (Icons.euro_rounded, l10n.price),
-      CompareRow.year => (
-          Icons.calendar_today_rounded,
-          l10n.firstRegistration,
-        ),
+      CompareRow.year => (Icons.calendar_today_rounded, l10n.firstRegistration),
       CompareRow.mileage => (Icons.speed_rounded, l10n.mileage),
       CompareRow.fuel => (Icons.local_gas_station_rounded, l10n.fuel),
       CompareRow.transmission => (Icons.settings_rounded, l10n.transmission),
@@ -141,7 +156,7 @@ class _LabelCell extends StatelessWidget {
       child: Row(
         spacing: 6,
         children: [
-          Icon(icon, size: 18, color: theme.colorScheme.onSurfaceVariant),
+          Icon(icon, size: 18, color: theme.colorScheme.primary),
           Expanded(
             child: Text(
               label,
@@ -251,29 +266,23 @@ class _ValueCell extends StatelessWidget {
       CompareRow.fuel => car.fuel.label(l10n),
       CompareRow.transmission => car.transmission.label(l10n),
       CompareRow.power => Formatters.power(car.powerPs),
-      CompareRow.consumption => consumption == null
-          ? l10n.valueMissing
-          : Formatters.consumption(consumption),
+      CompareRow.consumption =>
+        consumption == null
+            ? l10n.valueMissing
+            : Formatters.consumption(consumption),
     };
 
-    return Container(
-      height: height,
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      alignment: Alignment.centerLeft,
-      decoration: BoxDecoration(
-        color: isBest ? colors.bestValueBackground : null,
-        border: Border(
-          top: BorderSide(color: theme.colorScheme.outlineVariant),
-        ),
-      ),
+    final content = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             text,
             style: theme.textTheme.bodyMedium?.copyWith(
-              fontWeight: row == CompareRow.price ? FontWeight.w700 : null,
+              fontWeight: isBest ? FontWeight.w600 : null,
+              color: isBest ? colors.onDropContainer : null,
               fontFeatures: const [FontFeature.tabularFigures()],
             ),
             maxLines: 1,
@@ -283,13 +292,33 @@ class _ValueCell extends StatelessWidget {
             Text(
               l10n.bestValue,
               style: theme.textTheme.labelSmall?.copyWith(
-                color: colors.onBestValue,
+                color: colors.onDropContainer,
                 fontWeight: FontWeight.w600,
               ),
               maxLines: 1,
             ),
         ],
       ),
+    );
+
+    return Container(
+      height: height,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      alignment: Alignment.centerLeft,
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
+      ),
+      child: isBest
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                color: colors.dropContainer,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: content,
+            )
+          : content,
     );
   }
 }
