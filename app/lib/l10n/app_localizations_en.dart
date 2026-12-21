@@ -451,6 +451,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get close => 'Close';
 
   @override
+  String get photoOpen => 'Show photo full screen';
+
+  @override
   String get equipmentExpandAll => 'Open all';
 
   @override

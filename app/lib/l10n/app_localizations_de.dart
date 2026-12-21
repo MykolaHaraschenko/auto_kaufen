@@ -451,6 +451,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get close => 'Schließen';
 
   @override
+  String get photoOpen => 'Foto im Vollbild anzeigen';
+
+  @override
   String get equipmentExpandAll => 'Alle öffnen';
 
   @override

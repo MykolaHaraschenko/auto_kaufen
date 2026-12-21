@@ -1,8 +1,9 @@
 import 'package:app/l10n/l10n.dart';
+import 'package:app/ui/car_details/widgets/photo_viewer.dart';
 import 'package:app/ui/core/widgets/car_image.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Swipeable photos with «1 / 8», back and share buttons on top and the
+/// Swipeable photos (a tap opens them full screen) with «1 / 8», back and share buttons on top and the
 /// red «Verkauft» ribbon for sold cars.
 class PhotoGallery extends StatefulWidget {
   const PhotoGallery({
@@ -21,7 +22,14 @@ class PhotoGallery extends StatefulWidget {
 }
 
 class _PhotoGalleryState extends State<PhotoGallery> {
+  final _controller = PageController();
   int _page = 0;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +44,22 @@ class _PhotoGalleryState extends State<PhotoGallery> {
           const CarImage(url: null)
         else
           PageView.builder(
+            controller: _controller,
             itemCount: urls.length,
             onPageChanged: (i) => setState(() => _page = i),
-            itemBuilder: (_, i) => CarImage(url: urls[i]),
+            itemBuilder: (context, i) => Semantics(
+              button: true,
+              label: l10n.photoOpen,
+              child: GestureDetector(
+                onTap: () => showPhotoViewer(
+                  context,
+                  imageUrls: urls,
+                  initialPage: i,
+                  onPageChanged: _controller.jumpToPage,
+                ),
+                child: CarImage(url: urls[i]),
+              ),
+            ),
           ),
         SafeArea(
           bottom: false,

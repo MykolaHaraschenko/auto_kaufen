@@ -827,6 +827,12 @@ abstract class AppLocalizations {
   /// **'Schließen'**
   String get close;
 
+  /// No description provided for @photoOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto im Vollbild anzeigen'**
+  String get photoOpen;
+
   /// No description provided for @equipmentExpandAll.
   ///
   /// In de, this message translates to:
